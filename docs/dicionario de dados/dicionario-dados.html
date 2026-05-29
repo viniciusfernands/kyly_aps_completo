@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Dicionário de Dados — Kyly Picking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1a1d22;
+      --ink-soft: #555;
+      --line: #e3e6eb;
+      --bg: #fafbfc;
+      --kyly-yellow: #ffd60a;
+      --accent: #0066ff;
+      --success: #00a86b;
+      --warning: #ff8c00;
+      --danger: #d62828;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Manrope', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 48px 24px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .cover {
+      text-align: center;
+      padding: 40px 32px 56px;
+      border-bottom: 4px solid var(--ink);
+      margin-bottom: 48px;
+    }
+
+    .cover .badge {
+      display: inline-block;
+      background: var(--kyly-yellow);
+      color: var(--ink);
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .cover h1 {
+      font-size: 48px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+
+    .cover .sub {
+      font-size: 18px;
+      color: var(--ink-soft);
+      margin-bottom: 24px;
+    }
+
+    .cover .meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--ink-soft);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .toc {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 24px 32px;
+      margin-bottom: 48px;
+    }
+
+    .toc h2 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 8px;
+    }
+
+    .toc-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: #f4f4f4;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+
+    .toc-item:hover {
+      background: var(--kyly-yellow);
+    }
+
+    .toc-item .num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      background: var(--ink);
+      color: var(--kyly-yellow);
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+
+    .table-section {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 40px;
+      scroll-margin-top: 24px;
+    }
+
+    .table-section .header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .table-section .num-badge {
+      background: var(--ink);
+      color: var(--kyly-yellow);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .table-section h2 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .table-section .table-name {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .table-section .table-desc {
+      color: var(--ink-soft);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .tag-new {
+      background: #d4f4e2;
+      color: #0a5e3e;
+    }
+
+    .tag-migration {
+      background: #fff3cd;
+      color: #7c5c00;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    thead tr {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    thead th {
+      padding: 10px 12px;
+      text-align: left;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--line);
+    }
+
+    tbody tr:last-child {
+      border: none;
+    }
+
+    tbody tr:hover {
+      background: #fafbfc;
+    }
+
+    tbody td {
+      padding: 10px 12px;
+      vertical-align: top;
+      line-height: 1.4;
+    }
+
+    td.col-name {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    td.col-type {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+
+    td.col-nn {
+      text-align: center;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    td.col-nn.yes {
+      color: var(--danger);
+    }
+
+    td.col-nn.no {
+      color: var(--ink-soft);
+    }
+
+    td.col-key {
+      text-align: center;
+    }
+
+    .pk-badge {
+      background: var(--kyly-yellow);
+      color: var(--ink);
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 10px;
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .fk-badge {
+      background: #e0f0ff;
+      color: #003d99;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 10px;
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    td.col-default {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--ink-soft);
+    }
+
+    td.col-desc {
+      max-width: 340px;
+      color: var(--ink);
+    }
+
+    td.col-example {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--success);
+    }
+
+    td.col-rule {
+      font-size: 12px;
+      color: #7c5c00;
+      background: #fffbf0;
+    }
+
+    .enum-box {
+      margin-top: 16px;
+      background: #f4f7ff;
+      border: 1px solid #c0d0ff;
+      border-radius: 8px;
+      padding: 14px 18px;
+    }
+
+    .enum-box h4 {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .enum-values {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .enum-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      background: white;
+      border: 1px solid #c0d0ff;
+      padding: 4px 10px;
+      border-radius: 4px;
+      color: var(--ink);
+    }
+
+    .enum-val.active-val {
+      background: var(--kyly-yellow);
+      border-color: var(--kyly-yellow);
+      font-weight: 700;
+    }
+
+    .print-bar {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+    }
+
+    .print-bar button {
+      background: var(--ink);
+      color: var(--kyly-yellow);
+      border: none;
+      padding: 12px 20px;
+      border-radius: 100px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 13px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .print-bar {
+        display: none;
+      }
+
+      .table-section {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <div class="cover">
+      <span class="badge">Dicionário de Dados · 14 Tabelas</span>
+      <h1>Dicionário de Dados</h1>
+      <div class="sub">Kyly Picking — Sistema de Coleta</div>
+      <div class="meta">APS - Fundamentos de Sistemas de Informação · UNIFEBE</div>
+      <div class="meta">VINICIUS FERNANDES · YGOR LUIZ VOLSTEIN · GUILHERME FERNANDO LOPES</div>
+    </div>
+
+    <div class="toc">
+      <h2>Tabelas documentadas</h2>
+      <div class="toc-grid">
+        <a href="#turnos" class="toc-item"><span class="num">01</span> turnos</a>
+        <a href="#supervisores" class="toc-item"><span class="num">02</span> supervisores</a>
+        <a href="#operadores" class="toc-item"><span class="num">03</span> operadores</a>
+        <a href="#sessoes" class="toc-item"><span class="num">04</span> sessoes</a>
+        <a href="#produtos" class="toc-item"><span class="num">05</span> produtos</a>
+        <a href="#pecas" class="toc-item"><span class="num">06</span> pecas</a>
+        <a href="#enderecos" class="toc-item"><span class="num">07</span> enderecos_estoque</a>
+        <a href="#estoque" class="toc-item"><span class="num">08</span> estoque</a>
+        <a href="#pedidos" class="toc-item"><span class="num">09</span> pedidos</a>
+        <a href="#caixas" class="toc-item"><span class="num">10</span> caixas</a>
+        <a href="#itens" class="toc-item"><span class="num">11</span> itens_caixa</a>
+        <a href="#coletas" class="toc-item"><span class="num">12</span> coletas</a>
+        <a href="#divergencias" class="toc-item"><span class="num">13</span> divergencias</a>
+        <a href="#fk-index" class="toc-item"><span class="num">14</span> FK Index</a>
+      </div>
+    </div>
+
+    <!-- ── 01 TURNOS ───────────────────────────────────────────── -->
+    <div class="table-section" id="turnos">
+      <div class="header">
+        <span class="num-badge">01</span>
+        <div>
+          <h2>Turnos</h2>
+          <div class="table-name">turnos</div>
+        </div>
+      </div>
+      <div class="table-desc">Armazena os turnos de trabalho do galpão. Cada supervisor está associado a um turno, que
+        define o período válido para abertura de sessão.</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Coluna</th>
+            <th>Tipo</th>
+            <th>NOT NULL</th>
+            <th>Chave</th>
+            <th>Padrão</th>
+            <th>Descrição</th>
+            <th>Exemplo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-name">id</td>
+            <td class="col-type">SERIAL</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key"><span class="pk-badge">PK</span></td>
+            <td class="col-default">auto</td>
+            <td class="col-desc">Identificador único do turno, gerado automaticamente</td>
+            <td class="col-example">1</td>
+          </tr>
+          <tr>
+            <td class="col-name">nome</td>
+            <td class="col-type">VARCHAR(50)</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key">—</td>
+            <td class="col-default">—</td>
+            <td class="col-desc">Descrição legível do turno</td>
+            <td class="col-example">"1º Turno"</td>
+          </tr>
+          <tr>
+            <td class="col-name">hora_inicio</td>
+            <td class="col-type">VARCHAR(5)</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key">—</td>
+            <td class="col-default">—</td>
+            <td class="col-desc">Horário de início no formato HH:MM</td>
+            <td class="col-example">"06:00"</td>
+          </tr>
+          <tr>
+            <td class="col-name">hora_fim</td>
+            <td class="col-type">VARCHAR(5)</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key">—</td>
+            <td class="col-default">—</td>
+            <td class="col-desc">Horário de encerramento no formato HH:MM. O 3º turno cruza meia-noite (22:00–06:00)
+            </td>
+            <td class="col-example">"14:00"</td>
+          </tr>
+          <tr>
+            <td class="col-name">ativo</td>
+            <td class="col-type">BOOLEAN</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key">—</td>
+            <td class="col-default">TRUE</td>
+            <td class="col-desc">Indica se o turno está ativo. Sendo true ativo e false inativo
+            </td>
+            <td class="col-example">"TRUE"</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ── 02 SUPERVISORES ────────────────────────────────────── -->
+    <div class="table-section" id="supervisores">
+      <div class="header">
+        <span class="num-badge">02</span>
+        <div>
+          <h2>Supervisores</h2>
+          <div class="table-name">supervisores</div>
+        </div>
+      </div>
+      <div class="table-desc">Supervisores habilitados a autorizar o uso do coletor. Cada supervisor possui um código de
+        barras exclusivo impresso no crachá, bipado na primeira etapa do login.</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Coluna</th>
+            <th>Tipo</th>
+            <th>NOT NULL</th>
+            <th>Chave</th>
+            <th>Padrão</th>
+            <th>Descrição</th>
+            <th>Exemplo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-name">id</td>
+            <td class="col-type">SERIAL</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key"><span class="pk-badge">PK</span></td>
+            <td class="col-default">auto</td>
+            <td class="col-desc">Identificador único</td>
+            <td class="col-example">1</td>
+          </tr>
+          <tr>
+            <td class="col-name">codigo</td>
+            <td class="col-type">VARCHAR(10)</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key">UNIQUE</td>
+            <td class="col-default">—</td>
+            <td class="col-desc">Código de barras do crachá do supervisor. Cada turno possui um código diferente
+              conforme POP-EXP-009</td>
+            <td class="col-example">"SUP001"</td>
+          </tr>
+          <tr>
+            <td class="col-name">nome</td>
+            <td class="col-type">VARCHAR(100)</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key">—</td>
+            <td class="col-default">—</td>
+            <td class="col-desc">Nome completo do supervisor</td>
+            <td class="col-example">"Carlos Supervisor"</td>
+          </tr>
+          <tr>
+            <td class="col-name">id_turno</td>
+            <td class="col-type">INTEGER</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key"><span class="fk-badge">FK</span></td>
+            <td class="col-default">—</td>
+            <td class="col-desc">Referência ao turno → <code>turnos.id</code>. Define em qual período este supervisor
+              pode autorizar sessões</td>
+            <td class="col-example">1</td>
+          </tr>
+          <tr>
+            <td class="col-name">ativo</td>
+            <td class="col-type">BOOLEAN</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key">—</td>
+            <td class="col-default">TRUE</td>
+            <td class="col-desc">Indica se o supervisor está ativo
+            </td>
+            <td class="col-example">"TRUE"</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ── 03 OPERADORES ──────────────────────────────────────── -->
+    <div class="table-section" id="operadores">
+      <div class="header">
+        <span class="num-badge">03</span>
+        <div>
+          <h2>Operadores</h2>
+          <div class="table-name">operadores</div>
+        </div>
+      </div>
+      <div class="table-desc">Colaboradores do galpão que realizam o picking. O crachá é o único dado necessário para
+        identificação no coletor.</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Coluna</th>
+            <th>Tipo</th>
+            <th>NOT NULL</th>
+            <th>Chave</th>
+            <th>Padrão</th>
+            <th>Descrição</th>
+            <th>Exemplo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-name">id</td>
+            <td class="col-type">SERIAL</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key"><span class="pk-badge">PK</span></td>
+            <td class="col-default">auto</td>
+            <td class="col-desc">Identificador único</td>
+            <td class="col-example">2</td>
+          </tr>
+          <tr>
+            <td class="col-name">cracha</td>
+            <td class="col-type">VARCHAR(10)</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key">UNIQUE</td>
+            <td class="col-default">—</td>
+            <td class="col-desc">Código de barras do crachá do colaborador. Bipado na segunda etapa do login</td>
+            <td class="col-example">"OP001"</td>
+          </tr>
+          <tr>
+            <td class="col-name">nome</td>
+            <td class="col-type">VARCHAR(100)</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key">—</td>
+            <td class="col-default">—</td>
+            <td class="col-desc">Nome completo do operador, exibido na saudação do menu principal</td>
+            <td class="col-example">"Lucas Silva"</td>
+          </tr>
+          <tr>
+            <td class="col-name">ativo</td>
+            <td class="col-type">BOOLEAN</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key">—</td>
+            <td class="col-default">TRUE</td>
+            <td class="col-desc">Indica se o operador está ativo
+            </td>
+            <td class="col-example">"TRUE"</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ── 04 SESSOES ─────────────────────────────────────────── -->
+    <div class="table-section" id="sessoes">
+      <div class="header">
+        <span class="num-badge">04</span>
+        <div>
+          <h2>Sessões</h2>
+          <div class="table-name">sessoes</div>
+        </div>
+      </div>
+      <div class="table-desc">Registra cada período de trabalho de um operador, autorizado por um supervisor. Toda
+        coleta e divergência é rastreada pela sessão ativa.</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Coluna</th>
+            <th>Tipo</th>
+            <th>NOT NULL</th>
+            <th>Chave</th>
+            <th>Padrão</th>
+            <th>Descrição</th>
+            <th>Exemplo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-name">id</td>
+            <td class="col-type">SERIAL</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key"><span class="pk-badge">PK</span></td>
+            <td class="col-default">auto</td>
+            <td class="col-desc">Identificador único</td>
+            <td class="col-example">42</td>
+          </tr>
+          <tr>
+            <td class="col-name">id_supervisor</td>
+            <td class="col-type">INTEGER</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key"><span class="fk-badge">FK</span></td>
+            <td class="col-default">—</td>
+            <td class="col-desc">Supervisor que autorizou o início → <code>supervisores.id</code></td>
+            <td class="col-example">1</td>
+          </tr>
+          <tr>
+            <td class="col-name">id_operador</td>
+            <td class="col-type">INTEGER</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key"><span class="fk-badge">FK</span></td>
+            <td class="col-default">—</td>
+            <td class="col-desc">Operador que está trabalhando → <code>operadores.id</code></td>
+            <td class="col-example">2</td>
+          </tr>
+          <tr>
+            <td class="col-name">inicio</td>
+            <td class="col-type">TEXT</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key">—</td>
+            <td class="col-default">—</td>
+            <td class="col-desc">Timestamp ISO 8601 de início da sessão, registrado automaticamente no login</td>
+            <td class="col-example">"2026-05-18T06:05:00"</td>
+          </tr>
+          <tr>
+            <td class="col-name">fim</td>
+            <td class="col-type">TEXT</td>
+            <td class="col-nn no">—</td>
+            <td class="col-key">—</td>
+            <td class="col-default">NULL</td>
+            <td class="col-desc">Timestamp ISO 8601 de encerramento. Preenchido ao fazer logout; NULL enquanto a sessão
+              está ativa</td>
+            <td class="col-example">"2026-05-18T14:02:00"</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ── 05 PRODUTOS ────────────────────────────────────────── -->
+    <div class="table-section" id="produtos">
+      <div class="header">
+        <span class="num-badge">05</span>
+        <div>
+          <h2>Produtos</h2>
+          <div class="table-name">produtos</div>
+        </div>
+      </div>
+      <div class="table-desc">Cadastro de produtos (SKUs) da Kyly. A combinação referência + cor + tamanho identifica
+        unicamente uma SKU.</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Coluna</th>
+            <th>Tipo</th>
+            <th>NOT NULL</th>
+            <th>Chave</th>
+            <th>Padrão</th>
+            <th>Descrição</th>
+            <th>Exemplo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-name">id</td>
+            <td class="col-type">SERIAL</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key"><span class="pk-badge">PK</span></td>
+            <td class="col-default">auto</td>
+            <td class="col-desc">Identificador único</td>
+            <td class="col-example">1</td>
+          </tr>
+          <tr>
+            <td class="col-name">referencia</td>
+            <td class="col-type">VARCHAR(20)</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key">—</td>
+            <td class="col-default">—</td>
+            <td class="col-desc">Código de referência do modelo do produto</td>
+            <td class="col-example">"2000183"</td>
+          </tr>
+          <tr>
+            <td class="col-name">cor</td>
+            <td class="col-type">VARCHAR(10)</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key">—</td>
+            <td class="col-default">—</td>
+            <td class="col-desc">Código numérico da cor</td>
+            <td class="col-example">"8532"</td>
+          </tr>
+          <tr>
+            <td class="col-name">tamanho</td>
+            <td class="col-type">VARCHAR(10)</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key">—</td>
+            <td class="col-default">—</td>
+            <td class="col-desc">Tamanho da peça. Pode ser numérico (4, 6, 8) ou textual (P, M, G)</td>
+            <td class="col-example">"4"</td>
+          </tr>
+          <tr>
+            <td class="col-name">descricao</td>
+            <td class="col-type">VARCHAR(200)</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key">—</td>
+            <td class="col-default">—</td>
+            <td class="col-desc">Descrição comercial do produto</td>
+            <td class="col-example">"Vestido Floral Infantil"</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ── 06 PECAS ───────────────────────────────────────────── -->
+    <div class="table-section" id="pecas">
+      <div class="header">
+        <span class="num-badge">06</span>
+        <div>
+          <h2>Peças</h2>
+          <div class="table-name">pecas</div>
+        </div>
+      </div>
+      <div class="table-desc">Cada registro representa uma <strong>peça física individual</strong> no armazém — uma
+        roupa real com sua etiqueta. Enquanto <code>produtos</code> é o cadastro do SKU (tipo), <code>pecas</code> é o
+        inventário das instâncias físicas. O coletor lê o código primário desta etiqueta (POP-EXP-009 item 3) e o
+        sistema faz lookup nesta tabela para identificar a qual SKU a peça pertence. A unicidade do
+        <code>codigo_barras</code> permite a regra de "peça única" (item 3.4): a mesma peça não pode ser bipada duas
+        vezes — nem no mesmo pedido, nem em outro.
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Coluna</th>
+            <th>Tipo</th>
+            <th>NOT NULL</th>
+            <th>Chave</th>
+            <th>Padrão</th>
+            <th>Descrição</th>
+            <th>Exemplo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-name">id</td>
+            <td class="col-type">SERIAL</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key"><span class="pk-badge">PK</span></td>
+            <td class="col-default">auto</td>
+            <td class="col-desc">Identificador único da peça física</td>
+            <td class="col-example">1</td>
+          </tr>
+          <tr>
+            <td class="col-name">id_produto</td>
+            <td class="col-type">INTEGER</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key"><span class="fk-badge">FK</span></td>
+            <td class="col-default">—</td>
+            <td class="col-desc">SKU ao qual esta peça pertence → <code>produtos.id</code></td>
+            <td class="col-example">1</td>
+          </tr>
+          <tr>
+            <td class="col-name">codigo_barras</td>
+            <td class="col-type">VARCHAR(50)</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key"><span class="uk-badge">UK</span></td>
+            <td class="col-default">—</td>
+            <td class="col-desc">Código primário único da etiqueta da peça (lido pelo laser). Único globalmente no
+              inventário</td>
+            <td class="col-example">"2000183-8532-4-0001"</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ── 07 ENDERECOS_ESTOQUE ───────────────────────────────── -->
+    <div class="table-section" id="enderecos">
+      <div class="header">
+        <span class="num-badge">07</span>
+        <div>
+          <h2>Endereços de Estoque</h2>
+          <div class="table-name">enderecos_estoque</div>
+        </div>
+      </div>
+      <div class="table-desc">Localização física de prateleiras no galpão. Um endereço armazena uma ou mais SKUs. O
+        código completo (<code>codigo</code>) é formado pela concatenação de 3 campos: corredor + "." + secao + "." +
+        posicao_nivel.</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Coluna</th>
+            <th>Tipo</th>
+            <th>NOT NULL</th>
+            <th>Chave</th>
+            <th>Padrão</th>
+            <th>Descrição</th>
+            <th>Exemplo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-name">id</td>
+            <td class="col-type">SERIAL</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key"><span class="pk-badge">PK</span></td>
+            <td class="col-default">auto</td>
+            <td class="col-desc">Identificador único</td>
+            <td class="col-example">1</td>
+          </tr>
+          <tr>
+            <td class="col-name">codigo</td>
+            <td class="col-type">VARCHAR(20)</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key"><span class="uk-badge">UK</span></td>
+            <td class="col-default">—</td>
+            <td class="col-desc">Código pré-composto do endereço, exibido diretamente na tela do coletor</td>
+            <td class="col-example">"C37.09.6B"</td>
+          </tr>
+          <tr>
+            <td class="col-name">corredor</td>
+            <td class="col-type">VARCHAR(10)</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key">—</td>
+            <td class="col-default">—</td>
+            <td class="col-desc">Andar/corredor/rua do galpão — letra e número juntos</td>
+            <td class="col-example">"C37"</td>
+          </tr>
+          <tr>
+            <td class="col-name">secao</td>
+            <td class="col-type">VARCHAR(5)</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key">—</td>
+            <td class="col-default">—</td>
+            <td class="col-desc">Seção dentro do corredor</td>
+            <td class="col-example">"09"</td>
+          </tr>
+          <tr>
+            <td class="col-name">posicao_nivel</td>
+            <td class="col-type">VARCHAR(10)</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key">—</td>
+            <td class="col-default">—</td>
+            <td class="col-desc">Posição e nível na prateleira. Combinação de número (posição) e letra (nível)</td>
+            <td class="col-example">"6B"</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ── 08 ESTOQUE ─────────────────────────────────────────── -->
+    <div class="table-section" id="estoque">
+      <div class="header">
+        <span class="num-badge">08</span>
+        <div>
+          <h2>Estoque</h2>
+          <div class="table-name">estoque</div>
+        </div>
+      </div>
+      <div class="table-desc">Tabela associativa que registra a quantidade disponível de cada produto em cada endereço.
+        Um produto pode estar em múltiplos endereços.</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Coluna</th>
+            <th>Tipo</th>
+            <th>NOT NULL</th>
+            <th>Chave</th>
+            <th>Padrão</th>
+            <th>Descrição</th>
+            <th>Exemplo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-name">id</td>
+            <td class="col-type">SERIAL</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key"><span class="pk-badge">PK</span></td>
+            <td class="col-default">auto</td>
+            <td class="col-desc">Identificador único</td>
+            <td class="col-example">10</td>
+          </tr>
+          <tr>
+            <td class="col-name">id_produto</td>
+            <td class="col-type">INTEGER</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key"><span class="fk-badge">FK</span></td>
+            <td class="col-default">—</td>
+            <td class="col-desc">Produto armazenado → <code>produtos.id</code></td>
+            <td class="col-example">1</td>
+          </tr>
+          <tr>
+            <td class="col-name">id_endereco</td>
+            <td class="col-type">INTEGER</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key"><span class="fk-badge">FK</span></td>
+            <td class="col-default">—</td>
+            <td class="col-desc">Endereço físico → <code>enderecos_estoque.id</code></td>
+            <td class="col-example">1</td>
+          </tr>
+          <tr>
+            <td class="col-name">quantidade</td>
+            <td class="col-type">INTEGER</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key">—</td>
+            <td class="col-default">0</td>
+            <td class="col-desc">Quantidade de peças disponíveis neste endereço. Debitado a cada coleta válida. Usado
+              para a funcionalidade "Consultar outros endereços"</td>
+            <td class="col-example">24</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ── 09 PEDIDOS ─────────────────────────────────────────── -->
+    <div class="table-section" id="pedidos">
+      <div class="header">
+        <span class="num-badge">09</span>
+        <div>
+          <h2>Pedidos</h2>
+          <div class="table-name">pedidos</div>
+        </div>
+      </div>
+      <div class="table-desc">Pedidos de clientes (varejistas) que chegam ao galpão para serem coletados. Cada pedido é
+        composto por uma ou mais caixas.</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Coluna</th>
+            <th>Tipo</th>
+            <th>NOT NULL</th>
+            <th>Chave</th>
+            <th>Padrão</th>
+            <th>Descrição</th>
+            <th>Exemplo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-name">id</td>
+            <td class="col-type">SERIAL</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key"><span class="pk-badge">PK</span></td>
+            <td class="col-default">auto</td>
+            <td class="col-desc">Identificador único</td>
+            <td class="col-example">1</td>
+          </tr>
+          <tr>
+            <td class="col-name">numero</td>
+            <td class="col-type">VARCHAR(20)</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key">UNIQUE</td>
+            <td class="col-default">—</td>
+            <td class="col-desc">Número de identificação único do pedido no sistema ERP/WMS</td>
+            <td class="col-example">"PED-2026-001"</td>
+          </tr>
+          <tr>
+            <td class="col-name">cliente</td>
+            <td class="col-type">VARCHAR(100)</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key">—</td>
+            <td class="col-default">—</td>
+            <td class="col-desc">Nome do cliente/varejista destino</td>
+            <td class="col-example">"Riachuelo SP"</td>
+          </tr>
+          <tr>
+            <td class="col-name">data_criacao</td>
+            <td class="col-type">TEXT</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key">—</td>
+            <td class="col-default">—</td>
+            <td class="col-desc">Data de criação do pedido (formato ISO 8601)</td>
+            <td class="col-example">"2026-05-21"</td>
+          </tr>
+          <tr>
+            <td class="col-name">status</td>
+            <td class="col-type">VARCHAR(10)</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key">—</td>
+            <td class="col-default">'ABERTO'</td>
+            <td class="col-desc">Status do pedido no fluxo de expedição</td>
+            <td class="col-example">"ABERTO"</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ── 10 CAIXAS ──────────────────────────────────────────── -->
+    <div class="table-section" id="caixas">
+      <div class="header">
+        <span class="num-badge">10</span>
+        <div>
+          <h2>Caixas</h2>
+          <div class="table-name">caixas</div>
+        </div>
+      </div>
+      <div class="table-desc">Unidade física de coleta. Cada caixa possui uma papeleta (etiqueta com código de barras) e
+        percorre um ciclo de vida definido pelo enum <code>status_caixa</code>.</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Coluna</th>
+            <th>Tipo</th>
+            <th>NOT NULL</th>
+            <th>Chave</th>
+            <th>Padrão</th>
+            <th>Descrição</th>
+            <th>Exemplo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-name">id</td>
+            <td class="col-type">SERIAL</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key"><span class="pk-badge">PK</span></td>
+            <td class="col-default">auto</td>
+            <td class="col-desc">Identificador único</td>
+            <td class="col-example">1</td>
+          </tr>
+          <tr>
+            <td class="col-name">numero_papeleta</td>
+            <td class="col-type">VARCHAR(20)</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key">UNIQUE</td>
+            <td class="col-default">—</td>
+            <td class="col-desc">Código de barras da etiqueta física da caixa (papeleta). Bipado para abrir, salvar e
+              confirmar encerramento</td>
+            <td class="col-example">"CX06772401"</td>
+          </tr>
+          <tr>
+            <td class="col-name">id_pedido</td>
+            <td class="col-type">INTEGER</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key"><span class="fk-badge">FK</span></td>
+            <td class="col-default">—</td>
+            <td class="col-desc">Pedido ao qual esta caixa pertence → <code>pedidos.id</code></td>
+            <td class="col-example">1</td>
+          </tr>
+          <tr>
+            <td class="col-name">tipo</td>
+            <td class="col-type">VARCHAR(10)</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key">—</td>
+            <td class="col-default">'NORMAL'</td>
+            <td class="col-desc">Tipo da caixa — NORMAL (caixa única do pedido) ou MULTI (caixa de coleta em vários
+              andares)</td>
+            <td class="col-example">"NORMAL"</td>
+          </tr>
+          <tr>
+            <td class="col-name">status</td>
+            <td class="col-type">status_caixa</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key">—</td>
+            <td class="col-default">'aguardando'</td>
+            <td class="col-desc">Estado atual no ciclo de picking. Ver enum abaixo</td>
+            <td class="col-example">"emColeta"</td>
+          </tr>
+          <tr>
+            <td class="col-name">data_inicio</td>
+            <td class="col-type">TEXT</td>
+            <td class="col-nn no">—</td>
+            <td class="col-key">—</td>
+            <td class="col-default">NULL</td>
+            <td class="col-desc">Timestamp ISO 8601 da primeira bipagem (início da coleta da caixa)</td>
+            <td class="col-example">"2026-05-18T09:46:00"</td>
+          </tr>
+          <tr>
+            <td class="col-name">data_fim</td>
+            <td class="col-type">TEXT</td>
+            <td class="col-nn no">—</td>
+            <td class="col-key">—</td>
+            <td class="col-default">NULL</td>
+            <td class="col-desc">Timestamp ISO 8601 do encerramento (finalizada, parcial ou multiSalva). NULL enquanto
+              em coleta</td>
+            <td class="col-example">"2026-05-18T10:12:00"</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="enum-box">
+        <h4>Enum: status_caixa</h4>
+        <div class="enum-values">
+          <span class="enum-val active-val">aguardando</span>
+          <span class="enum-val">emColeta</span>
+          <span class="enum-val">finalizada</span>
+          <span class="enum-val">parcial</span>
+          <span class="enum-val">multiSalva</span>
+        </div>
+        <div style="margin-top:12px;font-size:12px;color:#555;display:grid;gap:4px;">
+          <div><strong>aguardando</strong> — Caixa cadastrada, ainda não foi aberta para picking</div>
+          <div><strong>emColeta</strong> — Papeleta bipada, coleta em andamento</div>
+          <div><strong>finalizada</strong> — Todas as peças coletadas com sucesso</div>
+          <div><strong>parcial</strong> — Encerrada com itens em falta por desabastecimento</div>
+          <div><strong>multiSalva</strong> — Salva para retomada em outro andar (coleta multi-andar)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 11 ITENS_CAIXA ─────────────────────────────────────── -->
+    <div class="table-section" id="itens">
+      <div class="header">
+        <span class="num-badge">11</span>
+        <div>
+          <h2>Itens da Caixa</h2>
+          <div class="table-name">itens_caixa</div>
+        </div>
+      </div>
+      <div class="table-desc">Cada linha representa uma SKU que deve ser coletada para determinada caixa, com sua
+        localização e quantidades planejada vs. coletada.</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Coluna</th>
+            <th>Tipo</th>
+            <th>NOT NULL</th>
+            <th>Chave</th>
+            <th>Padrão</th>
+            <th>Descrição</th>
+            <th>Exemplo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-name">id</td>
+            <td class="col-type">SERIAL</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key"><span class="pk-badge">PK</span></td>
+            <td class="col-default">auto</td>
+            <td class="col-desc">Identificador único</td>
+            <td class="col-example">5</td>
+          </tr>
+          <tr>
+            <td class="col-name">id_caixa</td>
+            <td class="col-type">INTEGER</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key"><span class="fk-badge">FK</span></td>
+            <td class="col-default">—</td>
+            <td class="col-desc">Caixa à qual este item pertence → <code>caixas.id</code>. Composição: item não existe
+              sem a caixa</td>
+            <td class="col-example">1</td>
+          </tr>
+          <tr>
+            <td class="col-name">id_produto</td>
+            <td class="col-type">INTEGER</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key"><span class="fk-badge">FK</span></td>
+            <td class="col-default">—</td>
+            <td class="col-desc">Produto (SKU) a ser coletado → <code>produtos.id</code></td>
+            <td class="col-example">1</td>
+          </tr>
+          <tr>
+            <td class="col-name">id_endereco</td>
+            <td class="col-type">INTEGER</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key"><span class="fk-badge">FK</span></td>
+            <td class="col-default">—</td>
+            <td class="col-desc">Endereço onde a peça deve ser localizada → <code>enderecos_estoque.id</code></td>
+            <td class="col-example">1</td>
+          </tr>
+          <tr>
+            <td class="col-name">qtd_planejada</td>
+            <td class="col-type">INTEGER</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key">—</td>
+            <td class="col-default">—</td>
+            <td class="col-desc">Quantidade de peças desta SKU prevista no pedido. Definida no cadastro da caixa</td>
+            <td class="col-example">2</td>
+          </tr>
+          <tr>
+            <td class="col-name">qtd_coletada</td>
+            <td class="col-type">INTEGER</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key">—</td>
+            <td class="col-default">0</td>
+            <td class="col-desc">Quantidade efetivamente bipada e aceita. Incrementado a cada coleta com resultado
+              <code>valida</code>
+            </td>
+            <td class="col-example">1</td>
+          </tr>
+          <tr>
+            <td class="col-name">status</td>
+            <td class="col-type">status_item</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key">—</td>
+            <td class="col-default">pendente</td>
+            <td class="col-desc">Estado atual da coleta deste item específico</td>
+            <td class="col-example">"pendente"</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="enum-box">
+        <h4>Enum: status_item</h4>
+        <div class="enum-values">
+          <span class="enum-val active-val">pendente</span>
+          <span class="enum-val">completo</span>
+          <span class="enum-val">emFalta</span>
+        </div>
+        <div style="margin-top:12px;font-size:12px;color:#555;display:grid;gap:4px;">
+          <div><strong>pendente</strong> — Coleta ainda não iniciada ou em progresso (qtd_coletada &lt; qtd_planejada)
+          </div>
+          <div><strong>completo</strong> — qtd_coletada == qtd_planejada; sistema avança para próximo endereço</div>
+          <div><strong>emFalta</strong> — Operador marcou "Retirar Item em Falta"; SKU pulada por desabastecimento</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 12 COLETAS ─────────────────────────────────────────── -->
+    <div class="table-section" id="coletas">
+      <div class="header">
+        <span class="num-badge">12</span>
+        <div>
+          <h2>Coletas</h2>
+          <div class="table-name">coletas</div>
+        </div>
+      </div>
+      <div class="table-desc">Log atômico de cada bipagem feita pelo laser, incluindo leituras inválidas e duplicatas.
+        Garante rastreabilidade completa do processo.</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Coluna</th>
+            <th>Tipo</th>
+            <th>NOT NULL</th>
+            <th>Chave</th>
+            <th>Padrão</th>
+            <th>Descrição</th>
+            <th>Exemplo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-name">id</td>
+            <td class="col-type">SERIAL</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key"><span class="pk-badge">PK</span></td>
+            <td class="col-default">auto</td>
+            <td class="col-desc">Identificador único</td>
+            <td class="col-example">1001</td>
+          </tr>
+          <tr>
+            <td class="col-name">id_item_caixa</td>
+            <td class="col-type">INTEGER</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key"><span class="fk-badge">FK</span></td>
+            <td class="col-default">—</td>
+            <td class="col-desc">Item da caixa ao qual esta leitura se refere → <code>itens_caixa.id</code></td>
+            <td class="col-example">5</td>
+          </tr>
+          <tr>
+            <td class="col-name">id_sessao</td>
+            <td class="col-type">INTEGER</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key"><span class="fk-badge">FK</span></td>
+            <td class="col-default">—</td>
+            <td class="col-desc">Sessão ativa no momento da bipagem → <code>sessoes.id</code></td>
+            <td class="col-example">42</td>
+          </tr>
+          <tr>
+            <td class="col-name">id_produto</td>
+            <td class="col-type">INTEGER</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key"><span class="fk-badge">FK</span></td>
+            <td class="col-default">—</td>
+            <td class="col-desc">Produto bipado → <code>produtos.id</code></td>
+            <td class="col-example">3</td>
+          </tr>
+          <tr>
+            <td class="col-name">codigo_barras_peca</td>
+            <td class="col-type">VARCHAR(50)</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key">—</td>
+            <td class="col-default">—</td>
+            <td class="col-desc">Código único da peça lido pelo scanner. Espera-se um valor presente em
+              <code>pecas.codigo_barras</code>; leituras inválidas também são persistidas para auditoria
+            </td>
+            <td class="col-example">"2000183-8532-4-0001"</td>
+          </tr>
+          <tr>
+            <td class="col-name">data_hora</td>
+            <td class="col-type">TEXT</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key">—</td>
+            <td class="col-default">—</td>
+            <td class="col-desc">Timestamp ISO 8601 da bipagem no coletor</td>
+            <td class="col-example">"2026-05-18T09:51:33"</td>
+          </tr>
+          <tr>
+            <td class="col-name">resultado</td>
+            <td class="col-type">resultado_coleta</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key">—</td>
+            <td class="col-default">—</td>
+            <td class="col-desc">Resultado da validação da peça bipada. Ver enum abaixo</td>
+            <td class="col-example">"valida"</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="enum-box">
+        <h4>Enum: resultado_coleta</h4>
+        <div class="enum-values">
+          <span class="enum-val active-val">valida</span>
+          <span class="enum-val">skuInvalida</span>
+          <span class="enum-val">duplicada</span>
+        </div>
+        <div style="margin-top:12px;font-size:12px;color:#555;display:grid;gap:4px;">
+          <div><strong>valida</strong> — Peça pertence à SKU esperada; aceita e contabilizada em
+            <code>qtd_coletada</code>
+          </div>
+          <div><strong>skuInvalida</strong> — SKU lida não pertence à caixa aberta. Exibe "SKU não pertence à caixa",
+            não incrementa contador</div>
+          <div><strong>duplicada</strong> — Peça bipada além da cota do item (saldo esgotado). Exibe "Peça sem saldo",
+            não incrementa contador</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 13 DIVERGENCIAS ────────────────────────────────────── -->
+    <div class="table-section" id="divergencias">
+      <div class="header">
+        <span class="num-badge">13</span>
+        <div>
+          <h2>Divergências</h2>
+          <div class="table-name">divergencias</div>
+        </div>
+      </div>
+      <div class="table-desc">Registra peças com problemas físicos (suja, amassada, descasada, etc.) que devem ser
+        destinadas aos cestinhos de divergências, conforme POP-EXP-009 item 4. Estas peças <strong>não</strong> entram
+        no fluxo de coleta normal.</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Coluna</th>
+            <th>Tipo</th>
+            <th>NOT NULL</th>
+            <th>Chave</th>
+            <th>Padrão</th>
+            <th>Descrição</th>
+            <th>Exemplo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-name">id</td>
+            <td class="col-type">SERIAL</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key"><span class="pk-badge">PK</span></td>
+            <td class="col-default">auto</td>
+            <td class="col-desc">Identificador único</td>
+            <td class="col-example">7</td>
+          </tr>
+          <tr>
+            <td class="col-name">id_sessao</td>
+            <td class="col-type">INTEGER</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key"><span class="fk-badge">FK</span></td>
+            <td class="col-default">—</td>
+            <td class="col-desc">Sessão em que a divergência foi registrada → <code>sessoes.id</code></td>
+            <td class="col-example">42</td>
+          </tr>
+          <tr>
+            <td class="col-name">id_produto</td>
+            <td class="col-type">INTEGER</td>
+            <td class="col-nn no">—</td>
+            <td class="col-key"><span class="fk-badge">FK</span></td>
+            <td class="col-default">NULL</td>
+            <td class="col-desc">Produto identificado, se a leitura do código foi possível → <code>produtos.id</code>.
+              NULL se a etiqueta estava ilegível</td>
+            <td class="col-example">1</td>
+          </tr>
+          <tr>
+            <td class="col-name">codigo_lido</td>
+            <td class="col-type">VARCHAR(50)</td>
+            <td class="col-nn no">—</td>
+            <td class="col-key">—</td>
+            <td class="col-default">NULL</td>
+            <td class="col-desc">Código de barras lido, se disponível. NULL se a peça não tinha leitura possível</td>
+            <td class="col-example">"7891234567890"</td>
+          </tr>
+          <tr>
+            <td class="col-name">motivo</td>
+            <td class="col-type">motivo_divergencia</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key">—</td>
+            <td class="col-default">—</td>
+            <td class="col-desc">Motivo pelo qual a peça foi rejeitada e direcionada ao cestinho. Ver enum abaixo</td>
+            <td class="col-example">"pecaAmassada"</td>
+          </tr>
+          <tr>
+            <td class="col-name">dt_registro</td>
+            <td class="col-type">TEXT</td>
+            <td class="col-nn yes">✔</td>
+            <td class="col-key">—</td>
+            <td class="col-default">—</td>
+            <td class="col-desc">Timestamp ISO 8601 do registro da divergência no coletor</td>
+            <td class="col-example">"2026-05-18T09:55:00"</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="enum-box">
+        <h4>Enum: motivo_divergencia — conforme POP-EXP-009 item 4</h4>
+        <div class="enum-values">
+          <span class="enum-val">pecaSuja</span>
+          <span class="enum-val">pecaAmassada</span>
+          <span class="enum-val">pecaDescasada</span>
+          <span class="enum-val">pecaSemLeitura</span>
+          <span class="enum-val">tagErrada</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 14 ÍNDICE DE CHAVES ESTRANGEIRAS ─────────────────────── -->
+    <div class="table-section" id="fk-index">
+      <div class="header">
+        <span class="num-badge">14</span>
+        <div>
+          <h2>Índice de Chaves Estrangeiras</h2>
+          <div class="table-name">Políticas de integridade referencial — ON DELETE</div>
+        </div>
+      </div>
+      <div class="table-desc">Registro de todas as chaves estrangeiras do modelo com suas políticas de exclusão (ON
+        DELETE). <strong>RESTRICT</strong> impede a exclusão do registro pai enquanto houver filhos.
+        <strong>CASCADE</strong> exclui os filhos automaticamente. <strong>SET NULL</strong> mantém o filho com a FK
+        nula.
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Tabela / Campo FK</th>
+            <th>Referência</th>
+            <th>ON DELETE</th>
+            <th>Descrição</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-name">supervisores.id_turno</td>
+            <td class="col-type">turnos.id</td>
+            <td><code>RESTRICT</code></td>
+            <td class="col-desc">Impede exclusão de turno enquanto houver supervisores vinculados</td>
+          </tr>
+          <tr>
+            <td class="col-name">sessoes.id_supervisor</td>
+            <td class="col-type">supervisores.id</td>
+            <td><code>RESTRICT</code></td>
+            <td class="col-desc">Impede exclusão de supervisor com sessões registradas (rastreabilidade)</td>
+          </tr>
+          <tr>
+            <td class="col-name">sessoes.id_operador</td>
+            <td class="col-type">operadores.id</td>
+            <td><code>RESTRICT</code></td>
+            <td class="col-desc">Impede exclusão de operador com sessões registradas</td>
+          </tr>
+          <tr>
+            <td class="col-name">caixas.id_pedido</td>
+            <td class="col-type">pedidos.id</td>
+            <td><code>RESTRICT</code></td>
+            <td class="col-desc">Impede exclusão de pedido com caixas vinculadas</td>
+          </tr>
+          <tr>
+            <td class="col-name">itens_caixa.id_caixa</td>
+            <td class="col-type">caixas.id</td>
+            <td><code>CASCADE</code></td>
+            <td class="col-desc">Exclui todos os itens ao excluir a caixa (itens não existem sem a caixa)</td>
+          </tr>
+          <tr>
+            <td class="col-name">itens_caixa.id_produto</td>
+            <td class="col-type">produtos.id</td>
+            <td><code>RESTRICT</code></td>
+            <td class="col-desc">Impede exclusão de produto presente em itens de picking</td>
+          </tr>
+          <tr>
+            <td class="col-name">itens_caixa.id_endereco</td>
+            <td class="col-type">enderecos_estoque.id</td>
+            <td><code>RESTRICT</code></td>
+            <td class="col-desc">Impede exclusão de endereço em uso por itens de caixa</td>
+          </tr>
+          <tr>
+            <td class="col-name">pecas.id_produto</td>
+            <td class="col-type">produtos.id</td>
+            <td><code>RESTRICT</code></td>
+            <td class="col-desc">Impede exclusão de produto que tenha peças físicas cadastradas no inventário</td>
+          </tr>
+          <tr>
+            <td class="col-name">estoque.id_produto</td>
+            <td class="col-type">produtos.id</td>
+            <td><code>CASCADE</code></td>
+            <td class="col-desc">Remove saldo automaticamente ao excluir o produto</td>
+          </tr>
+          <tr>
+            <td class="col-name">estoque.id_endereco</td>
+            <td class="col-type">enderecos_estoque.id</td>
+            <td><code>CASCADE</code></td>
+            <td class="col-desc">Remove saldo automaticamente ao excluir o endereço</td>
+          </tr>
+          <tr>
+            <td class="col-name">coletas.id_item_caixa</td>
+            <td class="col-type">itens_caixa.id</td>
+            <td><code>CASCADE</code></td>
+            <td class="col-desc">Remove coletas ao excluir o item (coletas não existem sem o item)</td>
+          </tr>
+          <tr>
+            <td class="col-name">coletas.id_sessao</td>
+            <td class="col-type">sessoes.id</td>
+            <td><code>RESTRICT</code></td>
+            <td class="col-desc">Impede exclusão de sessão com bipagens registradas (auditoria)</td>
+          </tr>
+          <tr>
+            <td class="col-name">divergencias.id_sessao</td>
+            <td class="col-type">sessoes.id</td>
+            <td><code>RESTRICT</code></td>
+            <td class="col-desc">Impede exclusão de sessão com divergências registradas (qualidade)</td>
+          </tr>
+          <tr>
+            <td class="col-name">divergencias.id_produto</td>
+            <td class="col-type">produtos.id</td>
+            <td><code>SET NULL</code></td>
+            <td class="col-desc">Mantém o registro da divergência mesmo se o produto for excluído do cadastro</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</body>
+
+</html>

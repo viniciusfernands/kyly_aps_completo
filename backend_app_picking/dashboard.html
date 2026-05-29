@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kyly Picking · Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --ink:        #1a1d22;
+      --ink-deep:   #f0f0ea;      /* fundo da página — branco quente */
+      --card:       #ffffff;      /* fundo dos cards */
+      --border:     #dde0e8;      /* bordas visíveis no projetor */
+
+      /* Cores de preenchimento: tiras decorativas, gráficos, fundo de badges */
+      --yellow:     #ffd60a;
+      --yellow-dim: rgba(255,214,10,0.20);
+      --green:      #00a86b;
+      --green-dim:  rgba(0,168,107,0.14);
+      --orange:     #ff8c00;
+      --orange-dim: rgba(255,140,0,0.14);
+      --red:        #d62828;
+      --red-dim:    rgba(214,40,40,0.14);
+      --purple:     #7b2cbf;
+      --purple-dim: rgba(123,44,191,0.14);
+      --blue:       #0066ff;
+      --blue-dim:   rgba(0,102,255,0.14);
+
+      /* Variantes escuras — texto legível sobre fundo claro */
+      --yellow-ink: #7a5200;
+      --green-ink:  #005c38;
+      --orange-ink: #8a4200;
+      --red-ink:    #8c1818;
+      --blue-ink:   #003ea8;
+
+      /* Texto geral */
+      --text:       #1a1d22;
+      --soft:       rgba(26,29,34,0.55);
+      --softer:     rgba(26,29,34,0.38);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Manrope', sans-serif;
+      background: var(--ink-deep);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    /* ── HEADER ─────────────────────────────────────────────── */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-badge {
+      background: var(--yellow);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.05em;
+      padding: 6px 14px;
+      border-radius: 8px;
+    }
+
+    .logo-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--soft);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .live-badge {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--green-dim);
+      border: 1px solid rgba(0,168,107,0.35);
+      border-radius: 100px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green-ink);
+      letter-spacing: 0.08em;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.85); }
+    }
+
+    .header-clock {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--soft);
+    }
+
+    /* ── KPI CARDS ───────────────────────────────────────────── */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s;
+    }
+
+    .kpi-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      border-radius: 14px 14px 0 0;
+    }
+
+    .kpi-card.yellow::before { background: var(--yellow); }
+    .kpi-card.green::before  { background: var(--green); }
+    .kpi-card.blue::before   { background: var(--blue); }
+    .kpi-card.orange::before { background: var(--orange); }
+    .kpi-card.red::before    { background: var(--red); }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--soft);
+      margin-bottom: 10px;
+    }
+
+    .kpi-value {
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .kpi-card.yellow .kpi-value { color: var(--yellow-ink); }
+    .kpi-card.green  .kpi-value { color: var(--green-ink); }
+    .kpi-card.blue   .kpi-value { color: var(--blue-ink); }
+    .kpi-card.orange .kpi-value { color: var(--orange-ink); }
+    .kpi-card.red    .kpi-value { color: var(--red-ink); }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--soft);
+      font-weight: 600;
+    }
+
+    /* ── CHARTS GRID ─────────────────────────────────────────── */
+    .charts-row {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .charts-row-2 { grid-template-columns: 3fr 2fr; }
+    .charts-row-3 { grid-template-columns: 1fr 1fr; }
+
+    .chart-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+    }
+
+    .chart-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--soft);
+      margin-bottom: 16px;
+    }
+
+    .chart-wrap {
+      position: relative;
+    }
+
+    .chart-wrap canvas {
+      max-width: 100%;
+    }
+
+    /* ── ÚLTIMAS COLETAS ─────────────────────────────────────── */
+    .table-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+    }
+
+    .table-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--soft);
+      margin-bottom: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    thead th {
+      text-align: left;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--softer);
+      padding: 0 10px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr {
+      border-bottom: 1px solid rgba(26,29,34,0.08);
+      transition: background 0.15s;
+    }
+
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: rgba(26,29,34,0.04); }
+
+    tbody td {
+      padding: 9px 10px;
+      vertical-align: middle;
+    }
+
+    td.td-hora {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--soft);
+      white-space: nowrap;
+    }
+
+    td.td-op {
+      font-weight: 700;
+      color: var(--yellow-ink);
+    }
+
+    td.td-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--soft);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge-ok     { background: var(--green-dim);  color: var(--green-ink); }
+    .badge-err    { background: var(--red-dim);    color: var(--red-ink); }
+    .badge-dup    { background: var(--orange-dim); color: var(--orange-ink); }
+
+    /* ── EMPTY STATE ─────────────────────────────────────────── */
+    .empty {
+      text-align: center;
+      padding: 32px;
+      color: var(--softer);
+      font-size: 13px;
+    }
+
+    /* ── FOOTER ──────────────────────────────────────────────── */
+    footer {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--softer);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── RESPONSIVE ──────────────────────────────────────────── */
+    @media (max-width: 1100px) {
+      .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+      .charts-row-2, .charts-row-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <span class="logo-badge">KYLY</span>
+      <span class="logo-title">Picking · Dashboard</span>
+    </div>
+    <div class="header-right">
+      <div class="live-badge">
+        <span class="live-dot"></span>
+        AO VIVO
+      </div>
+      <span class="header-clock" id="clock">--:--:--</span>
+    </div>
+  </header>
+
+  <!-- KPI CARDS -->
+  <div class="kpi-grid">
+    <div class="kpi-card yellow">
+      <div class="kpi-label">Peças Coletadas</div>
+      <div class="kpi-value" id="kpi-pecas">—</div>
+      <div class="kpi-sub" id="kpi-bipes">— bipes no total</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">Caixas Finalizadas</div>
+      <div class="kpi-value" id="kpi-caixas">—</div>
+      <div class="kpi-sub" id="kpi-caixas-sub">— parciais · — em coleta</div>
+    </div>
+    <div class="kpi-card blue" id="kpi-acerto-card">
+      <div class="kpi-label">Taxa de Acerto</div>
+      <div class="kpi-value" id="kpi-acerto">—</div>
+      <div class="kpi-sub" id="kpi-erros-sub">— bipes com erro</div>
+    </div>
+    <div class="kpi-card orange">
+      <div class="kpi-label">Divergências</div>
+      <div class="kpi-value" id="kpi-div">—</div>
+      <div class="kpi-sub">peças com defeito hoje</div>
+    </div>
+    <div class="kpi-card red">
+      <div class="kpi-label">Operadores Ativos</div>
+      <div class="kpi-value" id="kpi-op">—</div>
+      <div class="kpi-sub" id="kpi-data">no turno de hoje</div>
+    </div>
+  </div>
+
+  <!-- ROW 2: Timeline + Status Donut -->
+  <div class="charts-row charts-row-2">
+    <div class="chart-card">
+      <div class="chart-title">Coletas por Hora · Válidas vs Erros</div>
+      <div class="chart-wrap" style="height:220px">
+        <canvas id="chart-timeline"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Status das Caixas</div>
+      <div class="chart-wrap" style="height:220px">
+        <canvas id="chart-donut"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW 3: Produtividade + Divergências -->
+  <div class="charts-row charts-row-3">
+    <div class="chart-card">
+      <div class="chart-title">Produtividade por Operador · Peças válidas</div>
+      <div class="chart-wrap" style="height:180px">
+        <canvas id="chart-prod"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Divergências por Motivo</div>
+      <div class="chart-wrap" style="height:180px">
+        <canvas id="chart-div"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- ÚLTIMAS COLETAS -->
+  <div class="table-card">
+    <div class="table-title">Últimas Coletas · Tempo Real</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Hora</th>
+          <th>Operador</th>
+          <th>Código da Peça</th>
+          <th>Resultado</th>
+        </tr>
+      </thead>
+      <tbody id="tabela-coletas">
+        <tr><td colspan="4" class="empty">Aguardando dados...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    KYLY PICKING SYSTEM · APS Fundamentos de Sistemas de Informação · UNIFEBE 2026
+    &nbsp;·&nbsp; Atualiza a cada <span id="refresh-seg">8</span>s
+  </footer>
+
+<script>
+  // ── Configuração ────────────────────────────────────────────────────────────
+  // Altere para a URL do servidor de produção no dia da apresentação
+  const API_BASE = '';  // '' = mesma origem (quando servido pelo FastAPI)
+  const REFRESH_MS = 8000;
+
+  // ── Relógio ─────────────────────────────────────────────────────────────────
+  function atualizarRelogio() {
+    const agora = new Date();
+    document.getElementById('clock').textContent =
+      agora.toLocaleTimeString('pt-BR', { hour12: false });
+  }
+  setInterval(atualizarRelogio, 1000);
+  atualizarRelogio();
+
+  // ── Chart.js defaults ───────────────────────────────────────────────────────
+  Chart.defaults.color = 'rgba(26,29,34,0.60)';
+  Chart.defaults.borderColor = 'rgba(26,29,34,0.08)';
+  Chart.defaults.font.family = "'Manrope', sans-serif";
+  Chart.defaults.font.size = 12;
+
+  const YELLOW  = '#ffd60a';
+  const GREEN   = '#00a86b';
+  const RED     = '#d62828';
+  const ORANGE  = '#ff8c00';
+  const PURPLE  = '#7b2cbf';
+  const BLUE    = '#0066ff';
+  const GRAY    = 'rgba(26,29,34,0.20)';   /* aguardando — cinza visível em fundo claro */
+
+  const STATUS_COLORS = {
+    finalizada: GREEN,
+    parcial:    ORANGE,
+    emColeta:   YELLOW,
+    multiSalva: PURPLE,
+    aguardando: GRAY,
+  };
+  const STATUS_LABELS = {
+    finalizada: 'Finalizada',
+    parcial:    'Parcial',
+    emColeta:   'Em Coleta',
+    multiSalva: 'Multi Salva',
+    aguardando: 'Aguardando',
+  };
+
+  // ── Instâncias dos gráficos ─────────────────────────────────────────────────
+  let chartTimeline, chartDonut, chartProd, chartDiv;
+
+  function criarTimeline() {
+    const ctx = document.getElementById('chart-timeline').getContext('2d');
+    chartTimeline = new Chart(ctx, {
+      type: 'bar',
+      data: { labels: [], datasets: [
+        {
+          label: 'Válidas',
+          data: [],
+          backgroundColor: 'rgba(255,214,10,0.75)',
+          borderRadius: 4,
+          order: 2,
+        },
+        {
+          label: 'Erros',
+          data: [],
+          backgroundColor: 'rgba(214,40,40,0.7)',
+          borderRadius: 4,
+          order: 1,
+        },
+      ]},
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'top', labels: { boxWidth: 12, padding: 16 } } },
+        scales: {
+          x: { stacked: false, grid: { color: 'rgba(26,29,34,0.07)' } },
+          y: { stacked: false, grid: { color: 'rgba(26,29,34,0.07)' }, beginAtZero: true, ticks: { stepSize: 1 } },
+        },
+      },
+    });
+  }
+
+  function criarDonut() {
+    const ctx = document.getElementById('chart-donut').getContext('2d');
+    chartDonut = new Chart(ctx, {
+      type: 'doughnut',
+      data: { labels: [], datasets: [{
+        data: [],
+        backgroundColor: [],
+        borderWidth: 2,
+        borderColor: '#ffffff',
+        hoverOffset: 6,
+      }]},
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '68%',
+        plugins: {
+          legend: {
+            position: 'right',
+            labels: { boxWidth: 12, padding: 14, font: { size: 12 } },
+          },
+        },
+      },
+    });
+  }
+
+  function criarProd() {
+    const ctx = document.getElementById('chart-prod').getContext('2d');
+    chartProd = new Chart(ctx, {
+      type: 'bar',
+      data: { labels: [], datasets: [{
+        label: 'Peças',
+        data: [],
+        backgroundColor: 'rgba(255,214,10,0.8)',
+        borderRadius: 6,
+      }]},
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { color: 'rgba(26,29,34,0.07)' }, beginAtZero: true, ticks: { stepSize: 1 } },
+          y: { grid: { display: false } },
+        },
+      },
+    });
+  }
+
+  function criarDiv() {
+    const ctx = document.getElementById('chart-div').getContext('2d');
+    chartDiv = new Chart(ctx, {
+      type: 'bar',
+      data: { labels: [], datasets: [{
+        label: 'Ocorrências',
+        data: [],
+        backgroundColor: [
+          'rgba(255,140,0,0.8)',
+          'rgba(214,40,40,0.8)',
+          'rgba(123,44,191,0.8)',
+          'rgba(0,102,255,0.8)',
+          'rgba(255,214,10,0.8)',
+        ],
+        borderRadius: 5,
+      }]},
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { display: false } },
+          y: { grid: { color: 'rgba(26,29,34,0.07)' }, beginAtZero: true, ticks: { stepSize: 1 } },
+        },
+      },
+    });
+  }
+
+  // ── Busca e atualização dos dados ────────────────────────────────────────────
+  async function fetchJSON(path) {
+    const r = await fetch(API_BASE + path);
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return r.json();
+  }
+
+  async function atualizarResumo() {
+    const d = await fetchJSON('/dashboard/resumo');
+
+    document.getElementById('kpi-pecas').textContent = d.pecas_coletadas.toLocaleString('pt-BR');
+    document.getElementById('kpi-bipes').textContent = `${d.total_bipes.toLocaleString('pt-BR')} bipes no total`;
+
+    document.getElementById('kpi-caixas').textContent = d.caixas_finalizadas;
+    document.getElementById('kpi-caixas-sub').textContent =
+      `${d.caixas_parciais} parcia${d.caixas_parciais !== 1 ? 'is' : 'l'} · ${d.caixas_em_coleta} em coleta`;
+
+    const taxa = d.taxa_acerto;
+    document.getElementById('kpi-acerto').textContent = `${taxa}%`;
+    document.getElementById('kpi-erros-sub').textContent = `${d.bipes_erro} bipe${d.bipes_erro !== 1 ? 's' : ''} com erro`;
+    const card = document.getElementById('kpi-acerto-card');
+    card.className = 'kpi-card ' + (taxa >= 90 ? 'green' : taxa >= 75 ? 'blue' : 'red');
+
+    document.getElementById('kpi-div').textContent = d.divergencias_hoje;
+    document.getElementById('kpi-op').textContent = d.operadores_ativos;
+    document.getElementById('kpi-data').textContent = `no turno de ${d.data}`;
+  }
+
+  async function atualizarTimeline() {
+    const rows = await fetchJSON('/dashboard/timeline');
+    chartTimeline.data.labels = rows.map(r => r.hora);
+    chartTimeline.data.datasets[0].data = rows.map(r => r.validas);
+    chartTimeline.data.datasets[1].data = rows.map(r => r.erros);
+    chartTimeline.update('none');
+  }
+
+  async function atualizarDonut() {
+    const rows = await fetchJSON('/dashboard/caixas-status');
+    const filtrado = rows.filter(r => r.count > 0);
+    chartDonut.data.labels = filtrado.map(r => STATUS_LABELS[r.status] || r.status);
+    chartDonut.data.datasets[0].data = filtrado.map(r => r.count);
+    chartDonut.data.datasets[0].backgroundColor = filtrado.map(r => STATUS_COLORS[r.status] || GRAY);
+    chartDonut.update('none');
+  }
+
+  async function atualizarProd() {
+    const rows = await fetchJSON('/dashboard/produtividade');
+    chartProd.data.labels = rows.map(r => r.operador);
+    chartProd.data.datasets[0].data = rows.map(r => r.pecas);
+    chartProd.update('none');
+  }
+
+  const MOTIVO_LABELS = {
+    pecaSuja:       'Peça suja',
+    pecaAmassada:   'Amassada',
+    pecaDescasada:  'Descasada',
+    pecaSemLeitura: 'Sem leitura',
+    tagErrada:      'Tag errada',
+  };
+
+  async function atualizarDivergencias() {
+    const rows = await fetchJSON('/dashboard/divergencias');
+    chartDiv.data.labels = rows.map(r => MOTIVO_LABELS[r.motivo] || r.motivo);
+    chartDiv.data.datasets[0].data = rows.map(r => r.count);
+    chartDiv.update('none');
+  }
+
+  async function atualizarTabela() {
+    const rows = await fetchJSON('/dashboard/ultimas-coletas');
+    const tbody = document.getElementById('tabela-coletas');
+    if (!rows.length) {
+      tbody.innerHTML = '<tr><td colspan="4" class="empty">Sem coletas registradas ainda.</td></tr>';
+      return;
+    }
+    const RESULTADO_LABELS = {
+      valida:      'Válida',
+      skuInvalida: 'SKU inválida',
+      duplicada:   'Sem saldo',
+    };
+    tbody.innerHTML = rows.map(r => {
+      const cls   = r.valida ? 'badge-ok' : (r.resultado === 'duplicada' ? 'badge-dup' : 'badge-err');
+      const label = RESULTADO_LABELS[r.resultado] || r.resultado;
+      return `<tr>
+        <td class="td-hora">${r.hora}</td>
+        <td class="td-op">${r.operador}</td>
+        <td class="td-code">${r.codigo}</td>
+        <td><span class="badge ${cls}">${label}</span></td>
+      </tr>`;
+    }).join('');
+  }
+
+  async function atualizarTudo() {
+    try {
+      await Promise.all([
+        atualizarResumo(),
+        atualizarTimeline(),
+        atualizarDonut(),
+        atualizarProd(),
+        atualizarDivergencias(),
+        atualizarTabela(),
+      ]);
+    } catch (e) {
+      console.warn('Erro ao buscar dados:', e.message);
+    }
+  }
+
+  // ── Init ─────────────────────────────────────────────────────────────────────
+  criarTimeline();
+  criarDonut();
+  criarProd();
+  criarDiv();
+  atualizarTudo();
+  setInterval(atualizarTudo, REFRESH_MS);
+</script>
+</body>
+</html>

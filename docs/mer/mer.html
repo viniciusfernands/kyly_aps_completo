@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <title>MER — Kyly Picking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1a1d22;
+      --ink-soft: #555;
+      --line: #e3e6eb;
+      --bg: #fafbfc;
+      --kyly-yellow: #ffd60a;
+      --accent: #0066ff;
+      --success: #00a86b;
+      --warning: #ff8c00;
+      --danger: #d62828;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Manrope', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 48px 24px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .cover {
+      text-align: center;
+      padding: 40px 32px 56px;
+      border-bottom: 4px solid var(--ink);
+      margin-bottom: 48px;
+    }
+
+    .cover .badge {
+      display: inline-block;
+      background: var(--kyly-yellow);
+      color: var(--ink);
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .cover h1 {
+      font-size: 48px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+
+    .cover .sub {
+      font-size: 18px;
+      color: var(--ink-soft);
+      margin-bottom: 24px;
+    }
+
+    .cover .meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--ink-soft);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .section {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 36px 32px;
+      margin-bottom: 40px;
+    }
+
+    .section h2 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section h2 .num {
+      background: var(--ink);
+      color: var(--kyly-yellow);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .section .desc {
+      color: var(--ink-soft);
+      font-size: 14px;
+      margin-bottom: 24px;
+      margin-top: 6px;
+    }
+
+    .mermaid-wrapper {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 24px;
+      overflow-x: auto;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .mermaid {
+      font-family: 'Manrope', sans-serif !important;
+    }
+
+    .mermaid svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .notes {
+      background: #fff9e0;
+      border-left: 4px solid var(--kyly-yellow);
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      font-size: 13px;
+      margin-top: 16px;
+    }
+
+    .notes h4 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #7c5c00;
+      margin-bottom: 8px;
+    }
+
+    .notes ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .notes ul li {
+      padding: 3px 0 3px 18px;
+      position: relative;
+    }
+
+    .notes ul li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--kyly-yellow);
+      font-weight: 700;
+    }
+
+    .notes code {
+      background: rgba(0, 0, 0, 0.08);
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+    }
+
+    .alert {
+      display: flex;
+      gap: 10px;
+      background: #fff3cd;
+      border: 1px solid #ffc107;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 13px;
+      margin-top: 12px;
+    }
+
+    .alert strong {
+      color: #7c5c00;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+
+    .legend-item code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      background: #f0f0f0;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .print-bar {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+    }
+
+    .print-bar button {
+      background: var(--ink);
+      color: var(--kyly-yellow);
+      border: none;
+      padding: 12px 20px;
+      border-radius: 100px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 13px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .print-bar {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <div class="cover">
+      <span class="badge">MER · 13 Entidades</span>
+      <h1>Modelo Entidade-Relacionamento</h1>
+      <div class="sub">Kyly Picking — Sistema de Coleta</div>
+      <div class="meta">APS - Fundamentos de Sistemas de Informação · UNIFEBE</div>
+      <div class="meta">VINICIUS FERNANDES · YGOR LUIZ VOLSTEIN · GUILHERME FERNANDO LOPES</div>
+    </div>
+
+    <div class="legend">
+      <div class="legend-item"><code>||--o{</code> Um para muitos (obrigatório)</div>
+      <div class="legend-item"><code>||--o|</code> Um para um (obrigatório)</div>
+      <div class="legend-item"><code>}o--o{</code> Muitos para muitos</div>
+      <div class="legend-item"><code>PK</code> Chave primária</div>
+      <div class="legend-item"><code>FK</code> Chave estrangeira</div>
+    </div>
+
+    <!-- MER COMPLETO -->
+    <div class="section">
+      <h2><span class="num">MER</span> Diagrama Entidade-Relacionamento Completo</h2>
+      <div class="desc">13 entidades</div>
+
+      <div class="mermaid-wrapper">
+        <div class="mermaid">
+          erDiagram
+          TURNOS ||--o{ SUPERVISORES : "tem"
+          SUPERVISORES ||--o{ SESSOES : "autoriza"
+          OPERADORES ||--o{ SESSOES : "trabalha em"
+          SESSOES ||--o{ COLETAS : "registra"
+          SESSOES ||--o{ DIVERGENCIAS : "registra"
+          PEDIDOS ||--o{ CAIXAS : "compoe"
+          CAIXAS ||--o{ ITENS_CAIXA : "contem"
+          PRODUTOS ||--o{ ITENS_CAIXA : "planejado em"
+          PRODUTOS ||--o{ ESTOQUE : "armazenado em"
+          PRODUTOS ||--o{ PECAS : "instancia"
+          ENDERECOS_ESTOQUE ||--o{ ESTOQUE : "guarda"
+          ENDERECOS_ESTOQUE ||--o{ ITENS_CAIXA : "localizado em"
+          ITENS_CAIXA ||--o{ COLETAS : "coletado por"
+          PRODUTOS ||--o| DIVERGENCIAS : "referencia"
+
+          TURNOS {
+          int id_turno PK
+          varchar descricao
+          varchar hora_inicio
+          varchar hora_fim
+          int ativo
+          }
+
+          SUPERVISORES {
+          int id_supervisor PK
+          int id_turno FK
+          varchar codigo_barras
+          varchar nome
+          int ativo
+          }
+
+          OPERADORES {
+          int id_operador PK
+          varchar cracha
+          varchar nome
+          int ativo
+          }
+
+          SESSOES {
+          int id_sessao PK
+          int id_supervisor FK
+          int id_operador FK
+          text inicio
+          text fim
+          }
+
+          PRODUTOS {
+          int id_produto PK
+          varchar referencia
+          varchar cor
+          varchar tamanho
+          varchar descricao
+          }
+
+          PECAS {
+          int id_peca PK
+          int id_produto FK
+          varchar codigo_barras
+          }
+
+          ENDERECOS_ESTOQUE {
+          int id_endereco PK
+          varchar codigo
+          varchar corredor
+          varchar secao
+          varchar posicao_nivel
+          }
+
+          ESTOQUE {
+          int id_estoque PK
+          int id_produto FK
+          int id_endereco FK
+          int quantidade
+          }
+
+          PEDIDOS {
+          int id_pedido PK
+          varchar numero
+          varchar cliente
+          text data_criacao
+          varchar status
+          }
+
+          CAIXAS {
+          int id_caixa PK
+          int id_pedido FK
+          varchar numero_papeleta
+          varchar tipo
+          enum status
+          text data_inicio
+          text data_fim
+          }
+
+          ITENS_CAIXA {
+          int id_item_caixa PK
+          int id_caixa FK
+          int id_produto FK
+          int id_endereco FK
+          int qtd_planejada
+          int qtd_coletada
+          enum status
+          }
+
+          COLETAS {
+          int id_coleta PK
+          int id_item_caixa FK
+          int id_sessao FK
+          int id_produto FK
+          text data_hora
+          varchar codigo_barras_peca
+          enum resultado
+          }
+
+          DIVERGENCIAS {
+          int id_divergencia PK
+          int id_sessao FK
+          int id_produto FK
+          varchar codigo_lido
+          enum motivo
+          text dt_registro
+          }
+        </div>
+      </div>
+
+      <div class="notes">
+        <h4>Valores dos enumerados (CHECK constraints)</h4>
+        <ul>
+          <li><code>caixas.status</code>: <code>aguardando</code> · <code>emColeta</code> · <code>finalizada</code> ·
+            <code>parcial</code> · <code>multiSalva</code>
+          </li>
+          <li><code>itens_caixa.status</code>: <code>pendente</code> · <code>completo</code> · <code>emFalta</code></li>
+          <li><code>coletas.resultado</code>: <code>valida</code> · <code>skuInvalida</code> · <code>duplicada</code>
+          </li>
+          <li><code>divergencias.motivo</code>: <code>pecaSuja</code> · <code>pecaAmassada</code> ·
+            <code>pecaDescasada</code> · <code>pecaSemLeitura</code> · <code>tagErrada</code>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- RELACIONAMENTOS TEXTUAIS -->
+    <div class="section">
+      <h2><span class="num">REL</span> Relacionamentos — Chaves Estrangeiras</h2>
+      <div class="desc">Tabela textual de todos os relacionamentos do modelo, com cardinalidade, nome da FK e descrição
+        do vínculo.</div>
+      <table style="width:100%;border-collapse:collapse;font-size:13px;">
+        <thead>
+          <tr style="background:#1a1d22;color:#fff;">
+            <th style="padding:10px 12px;text-align:left;">Entidade A</th>
+            <th style="padding:10px 12px;">Card.</th>
+            <th style="padding:10px 12px;text-align:left;">Entidade B</th>
+            <th style="padding:10px 12px;text-align:left;font-family:'JetBrains Mono',monospace;font-size:11px;">Chave
+              FK</th>
+            <th style="padding:10px 12px;text-align:left;">Descrição</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid #e3e6eb;">
+            <td style="padding:9px 12px;font-weight:700;">TURNOS</td>
+            <td style="padding:9px 12px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;">1 : N
+            </td>
+            <td style="padding:9px 12px;font-weight:700;">SUPERVISORES</td>
+            <td style="padding:9px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#0066ff;">
+              supervisores.id_turno</td>
+            <td style="padding:9px 12px;color:#555;">Um turno possui vários supervisores autorizados</td>
+          </tr>
+          <tr style="border-bottom:1px solid #e3e6eb;background:#fafbfc;">
+            <td style="padding:9px 12px;font-weight:700;">SUPERVISORES</td>
+            <td style="padding:9px 12px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;">1 : N
+            </td>
+            <td style="padding:9px 12px;font-weight:700;">SESSOES</td>
+            <td style="padding:9px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#0066ff;">
+              sessoes.id_supervisor</td>
+            <td style="padding:9px 12px;color:#555;">Um supervisor autoriza várias sessões de operadores</td>
+          </tr>
+          <tr style="border-bottom:1px solid #e3e6eb;">
+            <td style="padding:9px 12px;font-weight:700;">OPERADORES</td>
+            <td style="padding:9px 12px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;">1 : N
+            </td>
+            <td style="padding:9px 12px;font-weight:700;">SESSOES</td>
+            <td style="padding:9px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#0066ff;">
+              sessoes.id_operador</td>
+            <td style="padding:9px 12px;color:#555;">Um operador participa de várias sessões de trabalho</td>
+          </tr>
+          <tr style="border-bottom:1px solid #e3e6eb;background:#fafbfc;">
+            <td style="padding:9px 12px;font-weight:700;">PEDIDOS</td>
+            <td style="padding:9px 12px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;">1 : N
+            </td>
+            <td style="padding:9px 12px;font-weight:700;">CAIXAS</td>
+            <td style="padding:9px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#0066ff;">
+              caixas.id_pedido</td>
+            <td style="padding:9px 12px;color:#555;">Um pedido é subdividido em uma ou mais caixas físicas</td>
+          </tr>
+          <tr style="border-bottom:1px solid #e3e6eb;">
+            <td style="padding:9px 12px;font-weight:700;">CAIXAS</td>
+            <td style="padding:9px 12px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;">1 : N
+            </td>
+            <td style="padding:9px 12px;font-weight:700;">ITENS_CAIXA</td>
+            <td style="padding:9px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#0066ff;">
+              itens_caixa.id_caixa</td>
+            <td style="padding:9px 12px;color:#555;">Uma caixa contém vários itens (SKUs) a coletar</td>
+          </tr>
+          <tr style="border-bottom:1px solid #e3e6eb;background:#fafbfc;">
+            <td style="padding:9px 12px;font-weight:700;">PRODUTOS</td>
+            <td style="padding:9px 12px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;">1 : N
+            </td>
+            <td style="padding:9px 12px;font-weight:700;">ITENS_CAIXA</td>
+            <td style="padding:9px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#0066ff;">
+              itens_caixa.id_produto</td>
+            <td style="padding:9px 12px;color:#555;">Um produto pode aparecer em itens de várias caixas</td>
+          </tr>
+          <tr style="border-bottom:1px solid #e3e6eb;">
+            <td style="padding:9px 12px;font-weight:700;">ENDERECOS_ESTOQUE</td>
+            <td style="padding:9px 12px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;">1 : N
+            </td>
+            <td style="padding:9px 12px;font-weight:700;">ITENS_CAIXA</td>
+            <td style="padding:9px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#0066ff;">
+              itens_caixa.id_endereco</td>
+            <td style="padding:9px 12px;color:#555;">Um endereço é a origem de retirada de vários itens</td>
+          </tr>
+          <tr style="border-bottom:1px solid #e3e6eb;background:#fafbfc;">
+            <td style="padding:9px 12px;font-weight:700;">PRODUTOS</td>
+            <td style="padding:9px 12px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;">1 : N
+            </td>
+            <td style="padding:9px 12px;font-weight:700;">ESTOQUE</td>
+            <td style="padding:9px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#0066ff;">
+              estoque.id_produto</td>
+            <td style="padding:9px 12px;color:#555;">Um produto tem saldo em múltiplos endereços</td>
+          </tr>
+          <tr style="border-bottom:1px solid #e3e6eb;">
+            <td style="padding:9px 12px;font-weight:700;">PRODUTOS</td>
+            <td style="padding:9px 12px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;">1 : N
+            </td>
+            <td style="padding:9px 12px;font-weight:700;">PECAS</td>
+            <td style="padding:9px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#0066ff;">
+              pecas.id_produto</td>
+            <td style="padding:9px 12px;color:#555;">Um produto (SKU) tem várias peças físicas — cada uma com código de
+              barras único</td>
+          </tr>
+          <tr style="border-bottom:1px solid #e3e6eb;">
+            <td style="padding:9px 12px;font-weight:700;">ENDERECOS_ESTOQUE</td>
+            <td style="padding:9px 12px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;">1 : N
+            </td>
+            <td style="padding:9px 12px;font-weight:700;">ESTOQUE</td>
+            <td style="padding:9px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#0066ff;">
+              estoque.id_endereco</td>
+            <td style="padding:9px 12px;color:#555;">Um endereço armazena vários produtos simultaneamente</td>
+          </tr>
+          <tr style="border-bottom:1px solid #e3e6eb;background:#fafbfc;">
+            <td style="padding:9px 12px;font-weight:700;">ITENS_CAIXA</td>
+            <td style="padding:9px 12px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;">1 : N
+            </td>
+            <td style="padding:9px 12px;font-weight:700;">COLETAS</td>
+            <td style="padding:9px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#0066ff;">
+              coletas.id_item_caixa</td>
+            <td style="padding:9px 12px;color:#555;">Cada item gera múltiplas bipagens (válidas, duplicadas ou com erro)
+            </td>
+          </tr>
+          <tr style="border-bottom:1px solid #e3e6eb;">
+            <td style="padding:9px 12px;font-weight:700;">SESSOES</td>
+            <td style="padding:9px 12px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;">1 : N
+            </td>
+            <td style="padding:9px 12px;font-weight:700;">COLETAS</td>
+            <td style="padding:9px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#0066ff;">
+              coletas.id_sessao</td>
+            <td style="padding:9px 12px;color:#555;">Uma sessão registra todas as bipagens do operador no turno</td>
+          </tr>
+          <tr style="border-bottom:1px solid #e3e6eb;background:#fafbfc;">
+            <td style="padding:9px 12px;font-weight:700;">SESSOES</td>
+            <td style="padding:9px 12px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;">1 : N
+            </td>
+            <td style="padding:9px 12px;font-weight:700;">DIVERGENCIAS</td>
+            <td style="padding:9px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#0066ff;">
+              divergencias.id_sessao</td>
+            <td style="padding:9px 12px;color:#555;">Uma sessão pode ter várias peças com defeito registradas</td>
+          </tr>
+          <tr>
+            <td style="padding:9px 12px;font-weight:700;">PRODUTOS</td>
+            <td style="padding:9px 12px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;">0..N :
+              1</td>
+            <td style="padding:9px 12px;font-weight:700;">DIVERGENCIAS</td>
+            <td style="padding:9px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#0066ff;">
+              divergencias.id_produto</td>
+            <td style="padding:9px 12px;color:#555;">FK nullable — produto identificado na divergência, se disponível
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ENDEREÇO DE ESTOQUE — EXPLICAÇÃO DO CÓDIGO -->
+    <div class="section">
+      <h2><span class="num">REF</span> Formato do endereço de estoque</h2>
+      <div class="desc">A localização física de uma peça no galpão é composta por 3 campos que formam um código legível
+        pelo operador.</div>
+      <div
+        style="background:#f4f7ff;border:1px solid #c0d0ff;border-radius:10px;padding:20px 24px;font-family:'JetBrains Mono',monospace;font-size:15px;margin-bottom:16px;">
+        <div style="font-size:28px;font-weight:800;letter-spacing:0.05em;color:#1a1d22;">C37.09.6B</div>
+        <div style="margin-top:12px;display:grid;grid-template-columns:80px 1fr;gap:6px 16px;font-size:13px;">
+          <span style="color:#0066ff;font-weight:700;">C37</span><span
+            style="font-family:'Manrope',sans-serif;color:#555;">corredor — andar/corredor/rua do galpão, letra + número
+            juntos (campo <code>corredor</code>)</span>
+          <span style="color:#0066ff;font-weight:700;">09</span><span
+            style="font-family:'Manrope',sans-serif;color:#555;">seção — seção dentro do corredor (campo
+            <code>secao</code>)</span>
+          <span style="color:#0066ff;font-weight:700;">6B</span><span
+            style="font-family:'Manrope',sans-serif;color:#555;">posição e nível — posição e nível na prateleira (campo
+            <code>posicao_nivel</code>)</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true, theme: 'base',
+      themeVariables: {
+        fontSize: '13px', fontFamily: '"Manrope", sans-serif',
+        primaryColor: '#fff7d6', primaryBorderColor: '#1a1d22',
+        primaryTextColor: '#1a1d22', lineColor: '#1a1d22'
+      }
+    });
+  </script>
+</body>
+
+</html>

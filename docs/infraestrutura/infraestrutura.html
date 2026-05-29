@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Documentação de Infraestrutura · Kyly Picking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1a1d22;
+      --ink-soft: #555;
+      --line: #e3e6eb;
+      --bg: #fafbfc;
+      --kyly-yellow: #ffd60a;
+      --accent: #0066ff;
+      --success: #00a86b;
+      --warning: #ff8c00;
+      --danger: #d62828;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Manrope', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 48px 24px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* ── Cover ── */
+    .cover {
+      text-align: center;
+      padding: 40px 32px 56px;
+      border-bottom: 4px solid var(--ink);
+      margin-bottom: 48px;
+    }
+
+    .cover .badge {
+      display: inline-block;
+      background: var(--kyly-yellow);
+      color: var(--ink);
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .cover h1 {
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .cover .sub {
+      font-size: 16px;
+      color: var(--ink-soft);
+      margin-bottom: 28px;
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cover .meta {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .cover .meta-item {
+      font-size: 13px;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    .cover .meta-item strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    /* ── Section ── */
+    .section {
+      margin-bottom: 56px;
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 10px;
+    }
+
+    .section h2 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .section p {
+      font-size: 15px;
+      color: var(--ink-soft);
+      max-width: 780px;
+      margin-bottom: 12px;
+      line-height: 1.7;
+    }
+
+    /* ── Phase Selector ── */
+    .phase-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .phase-card {
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .phase-card.active {
+      border-color: var(--ink);
+    }
+
+    .phase-card.future {
+      border-color: var(--accent);
+    }
+
+    .phase-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 12px;
+    }
+
+    .phase-card.active .phase-tag {
+      background: var(--kyly-yellow);
+      color: var(--ink);
+    }
+
+    .phase-card.future .phase-tag {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .phase-card h3 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .phase-card p {
+      font-size: 14px;
+      color: var(--ink-soft);
+      line-height: 1.6;
+    }
+
+    .phase-card ul {
+      margin-top: 12px;
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .phase-card ul li {
+      font-size: 13px;
+      color: var(--ink-soft);
+      padding: 4px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .phase-card ul li::before {
+      content: '→';
+      font-weight: 700;
+      color: var(--ink-soft);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ── Architecture Diagrams ── */
+    .arch-diagram {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 32px 24px;
+      margin-bottom: 24px;
+      overflow-x: auto;
+    }
+
+    .arch-diagram h4 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    .arch-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      flex-wrap: nowrap;
+      min-width: 600px;
+    }
+
+    .arch-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      min-width: 110px;
+    }
+
+    .arch-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      text-align: center;
+      min-width: 100px;
+    }
+
+    .arch-box .arch-icon {
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .arch-box .arch-label {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .arch-box .arch-sub {
+      font-size: 10px;
+      font-weight: 600;
+      opacity: 0.75;
+      line-height: 1.3;
+    }
+
+    .arch-box.device {
+      background: #f0fdf4;
+      border: 2px solid #86efac;
+    }
+
+    .arch-box.local-db {
+      background: #fff7ed;
+      border: 2px solid #fdba74;
+    }
+
+    .arch-box.backend {
+      background: #dbeafe;
+      border: 2px solid #93c5fd;
+    }
+
+    .arch-box.database {
+      background: #faf5ff;
+      border: 2px solid #c4b5fd;
+    }
+
+    .arch-box.wifi {
+      background: #f0fdf4;
+      border: 2px solid #86efac;
+    }
+
+    .arch-box.disabled {
+      background: #f9fafb;
+      border: 2px dashed #d1d5db;
+      opacity: 0.6;
+    }
+
+    .arch-connector {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      min-width: 48px;
+    }
+
+    .arch-connector .conn-line {
+      height: 2px;
+      width: 40px;
+      background: var(--line);
+    }
+
+    .arch-connector .conn-label {
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      letter-spacing: 0.05em;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .arch-connector .conn-arrow {
+      font-size: 14px;
+      color: var(--ink-soft);
+      line-height: 1;
+    }
+
+    .arch-connector.wifi-conn .conn-line {
+      background: #86efac;
+    }
+
+    .arch-connector.wifi-conn .conn-arrow {
+      color: #16a34a;
+    }
+
+    .arch-connector.offline-conn .conn-line {
+      background: #fdba74;
+      border-top: 2px dashed #f97316;
+      height: 0;
+    }
+
+    .arch-connector.offline-conn .conn-arrow {
+      color: #f97316;
+    }
+
+    .arch-legend {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .arch-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    .arch-legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    /* ── Tables ── */
+    .table-wrap {
+      overflow-x: auto;
+      margin-bottom: 24px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    thead tr {
+      background: var(--ink);
+      color: white;
+    }
+
+    thead th {
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--line);
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #f0f2f5;
+    }
+
+    tbody td {
+      padding: 10px 14px;
+      vertical-align: top;
+    }
+
+    td code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      background: #f0f2f5;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .badge-mvp {
+      display: inline-block;
+      background: var(--kyly-yellow);
+      color: var(--ink);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 100px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      vertical-align: middle;
+    }
+
+    .badge-prod {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 100px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      vertical-align: middle;
+    }
+
+    .badge-both {
+      display: inline-block;
+      background: #f0fdf4;
+      color: #15803d;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 100px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      vertical-align: middle;
+    }
+
+    .col-status { width: 90px; }
+    .col-component { width: 180px; }
+    .col-tech { width: 180px; }
+
+    /* ── Info Boxes ── */
+    .info-box {
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      gap: 14px;
+    }
+
+    .info-box .info-icon {
+      font-size: 20px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .info-box .info-body p {
+      font-size: 14px;
+      margin-bottom: 0;
+    }
+
+    .info-box .info-body strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: inherit;
+      margin-bottom: 4px;
+    }
+
+    .info-box.warning {
+      background: #fff7ed;
+      border: 1px solid #fdba74;
+      color: #92400e;
+    }
+
+    .info-box.info {
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      color: #1e40af;
+    }
+
+    .info-box.success {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      color: #14532d;
+    }
+
+    /* ── Endpoint Cards ── */
+    .endpoint-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .endpoint-item {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .endpoint-method {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 5px;
+      letter-spacing: 0.05em;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .method-get { background: #d1fae5; color: #065f46; }
+    .method-post { background: #dbeafe; color: #1e40af; }
+    .method-patch { background: #fef9c3; color: #713f12; }
+
+    .endpoint-path {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      min-width: 220px;
+    }
+
+    .endpoint-desc {
+      font-size: 13px;
+      color: var(--ink-soft);
+      flex: 1;
+    }
+
+    .endpoint-phase {
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ── Spec Grid ── */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .spec-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 18px 16px;
+    }
+
+    .spec-card .spec-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 6px;
+    }
+
+    .spec-card .spec-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .spec-card .spec-note {
+      font-size: 12px;
+      color: var(--ink-soft);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    /* ── Migration Steps ── */
+    .migration-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .migration-step {
+      display: flex;
+      gap: 20px;
+      padding-bottom: 28px;
+      position: relative;
+    }
+
+    .migration-step:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: 19px;
+      top: 40px;
+      bottom: 0;
+      width: 2px;
+      background: var(--line);
+    }
+
+    .step-num {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .step-num.done {
+      background: var(--success);
+    }
+
+    .step-num.future {
+      background: var(--accent);
+    }
+
+    .step-content h4 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      padding-top: 8px;
+    }
+
+    .step-content p {
+      font-size: 13px;
+      color: var(--ink-soft);
+      line-height: 1.6;
+      margin-bottom: 0;
+    }
+
+    /* ── Divider ── */
+    hr {
+      border: none;
+      border-top: 1px solid var(--line);
+      margin: 48px 0;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      text-align: center;
+      padding-top: 32px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+
+    @media (max-width: 700px) {
+      .phase-grid { grid-template-columns: 1fr; }
+      .spec-grid { grid-template-columns: repeat(2, 1fr); }
+      .arch-row { min-width: 480px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- Cover -->
+    <div class="cover">
+      <div class="badge">APS — Fundamentos de SI</div>
+      <h1>Documentação de<br>Infraestrutura</h1>
+      <p class="sub">
+        Arquitetura técnica do sistema Kyly Picking em duas fases: o MVP acadêmico com banco de dados embarcado e a
+        infraestrutura de produção com coletores Datalogic e backend em nuvem.
+      </p>
+      <div class="meta">
+        <span class="meta-item"><strong>Projeto</strong> — Kyly Picking</span>
+        <span class="meta-item"><strong>Versão</strong> — 2.0</span>
+        <span class="meta-item"><strong>Ano</strong> — 2025/2026</span>
+        <span class="meta-item"><strong>Fase atual</strong> — MVP + Backend</span>
+      </div>
+    </div>
+
+    <!-- 1. Visão Geral -->
+    <div class="section">
+      <div class="section-title">01 — Visão Geral</div>
+      <h2>Duas fases de implantação</h2>
+      <p>
+        O projeto foi desenvolvido em duas camadas arquiteturais complementares. O <strong>MVP acadêmico</strong>
+        demonstra o fluxo completo de picking de forma funcional e portável, rodando inteiramente no dispositivo sem
+        dependência de rede. A <strong>infraestrutura de produção</strong> define como o sistema seria escalado para a
+        operação real da Kyly, com coletores industriais Datalogic, rede WiFi no CD e backend sincronizando dados
+        entre todos os dispositivos.
+      </p>
+      <p>
+        Essa separação foi intencional: o MVP valida a lógica de negócio de forma funcional e portável.
+        O backend FastAPI com Supabase foi implementado e deployado no Vercel durante o desenvolvimento,
+        tornando o sync real — o app já envia e confirma coletas na nuvem. A fase de produção define
+        o passo final: substituir smartphones por coletores Datalogic no CD real da Kyly.
+      </p>
+
+      <div class="phase-grid">
+        <div class="phase-card active">
+          <div class="phase-tag">Fase atual · MVP + Backend</div>
+          <h3>Offline-First com<br>Sync em Nuvem</h3>
+          <p>SQLite local no dispositivo + backend FastAPI no Vercel sincronizando com Supabase PostgreSQL.</p>
+          <ul>
+            <li>SQLite via <code>sqflite</code> (fonte de verdade offline)</li>
+            <li>Backend: <code>kyly-picking-backend.vercel.app</code></li>
+            <li>Banco: Supabase PostgreSQL (São Paulo)</li>
+            <li>Sync real via <code>POST /sync/batch</code></li>
+            <li>Dashboard ao vivo em <code>/dashboard</code></li>
+          </ul>
+        </div>
+        <div class="phase-card future">
+          <div class="phase-tag">Fase futura · Produção</div>
+          <h3>Hardware Industrial<br>no CD Kyly</h3>
+          <p>Coletores Datalogic no CD conectados via WiFi ao mesmo backend — sem mudanças no app.</p>
+          <ul>
+            <li>Datalogic Memor 11 (Android ruggedizado)</li>
+            <li>WiFi cobrindo todo o corredor do CD</li>
+            <li>App Flutter idêntico — só muda o hardware</li>
+            <li>Scanner laser substitui a câmera do MVP</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. MVP Architecture -->
+    <div class="section">
+      <div class="section-title">02 — Arquitetura Atual</div>
+      <h2>Infraestrutura implementada</h2>
+      <p>
+        O app Flutter opera em modo <strong>offline-first</strong>: toda bipagem é gravada imediatamente no SQLite
+        local, garantindo que falhas de rede nunca interrompam o operador. Ao término de uma caixa (ou quando há
+        conexão disponível), o <code>SyncService</code> envia um lote de coletas ao backend via
+        <code>POST /sync/batch</code>. O backend FastAPI — deployado no Vercel — processa, valida e persiste os
+        dados no Supabase PostgreSQL.
+      </p>
+
+      <div class="arch-diagram">
+        <h4>Diagrama de Componentes — Estado Atual</h4>
+        <div class="arch-row">
+          <div class="arch-node">
+            <div class="arch-box device">
+              <span class="arch-icon">📱</span>
+              <span class="arch-label">Dispositivo<br>Android</span>
+              <span class="arch-sub">Qualquer celular<br>Android 8+</span>
+            </div>
+          </div>
+
+          <div class="arch-connector wifi-conn">
+            <div class="conn-arrow" style="color:#16a34a">→</div>
+            <div class="conn-label" style="color:#16a34a">HTTPS<br>/sync/batch</div>
+          </div>
+
+          <div class="arch-node">
+            <div class="arch-box backend">
+              <span class="arch-icon">⚡</span>
+              <span class="arch-label">FastAPI<br>Vercel</span>
+              <span class="arch-sub">Python 3.12<br>Serverless</span>
+            </div>
+          </div>
+
+          <div class="arch-connector">
+            <div class="conn-arrow">→</div>
+            <div class="conn-label">SQL<br>queries</div>
+          </div>
+
+          <div class="arch-node">
+            <div class="arch-box database">
+              <span class="arch-icon">🐘</span>
+              <span class="arch-label">Supabase<br>PostgreSQL</span>
+              <span class="arch-sub">Nuvem · São Paulo<br>Transaction Pooler</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); text-align: center;">
+          <div style="font-size:11px; font-weight:700; letter-spacing:0.1em; color:var(--ink-soft); margin-bottom: 12px; text-transform: uppercase;">Camada offline no dispositivo</div>
+          <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+            <div class="arch-box local-db" style="min-width: 140px;">
+              <span class="arch-icon">🗄️</span>
+              <span class="arch-label">SQLite Local</span>
+              <span class="arch-sub">sqflite · v4 · 13 tabelas<br>fonte de verdade offline</span>
+            </div>
+            <div style="display:flex; align-items:center; color:var(--ink-soft); font-size:12px;">+</div>
+            <div class="arch-box device" style="min-width: 140px;">
+              <span class="arch-icon">📶</span>
+              <span class="arch-label">SyncService</span>
+              <span class="arch-sub">Enfileira pendentes<br>sync ao finalizar caixa</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="arch-legend">
+          <div class="arch-legend-item">
+            <div class="arch-legend-dot" style="background:#86efac; border: 2px solid #86efac"></div>
+            Dispositivo / App
+          </div>
+          <div class="arch-legend-item">
+            <div class="arch-legend-dot" style="background:#fdba74; border: 2px solid #fdba74"></div>
+            Banco local (cache offline)
+          </div>
+          <div class="arch-legend-item">
+            <div class="arch-legend-dot" style="background:#93c5fd; border: 2px solid #93c5fd"></div>
+            Backend (Vercel)
+          </div>
+          <div class="arch-legend-item">
+            <div class="arch-legend-dot" style="background:#c4b5fd; border: 2px solid #c4b5fd"></div>
+            Banco de Dados (Supabase)
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box success">
+        <div class="info-icon">✅</div>
+        <div class="info-body">
+          <strong>Sync real funcionando</strong>
+          O <code>SyncService</code> envia coletas, faltas e divergências via <code>POST /sync/batch</code> ao
+          backend em <code>kyly-picking-backend.vercel.app</code>. Testado e confirmado:
+          <code>coletas_processadas: 1, erros: []</code> para código de barras real do app.
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="col-component">Componente</th>
+              <th class="col-tech">Tecnologia</th>
+              <th>Função</th>
+              <th class="col-status">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>App Flutter</strong></td>
+              <td><code>Flutter 3.x · Dart</code></td>
+              <td>Interface do operador — login, picking, divergências, feedback visual e sonoro</td>
+              <td><span class="badge-both">Ativo</span></td>
+            </tr>
+            <tr>
+              <td><strong>SQLite Local</strong></td>
+              <td><code>sqflite 2.x · schema v4</code></td>
+              <td>Fonte de verdade offline — 13 tabelas, seed com dados de teste; coletas com <code>sincronizado</code> flag</td>
+              <td><span class="badge-both">Ativo</span></td>
+            </tr>
+            <tr>
+              <td><strong>SyncService</strong></td>
+              <td><code>Dart · package:http</code></td>
+              <td>Enfileira registros pendentes e envia lote ao backend (<code>POST /sync/batch</code>) ao finalizar caixa</td>
+              <td><span class="badge-both">Ativo</span></td>
+            </tr>
+            <tr>
+              <td><strong>Backend FastAPI</strong></td>
+              <td><code>Python 3.12 · FastAPI · SQLAlchemy</code></td>
+              <td>Processa sync, valida barcodes, atualiza status de caixas; serve dashboard HTML ao vivo</td>
+              <td><span class="badge-both">Ativo</span></td>
+            </tr>
+            <tr>
+              <td><strong>Supabase PostgreSQL</strong></td>
+              <td><code>PostgreSQL 15 · Transaction Pooler</code></td>
+              <td>Banco centralizado na nuvem (região sa-east-1 · São Paulo) — schema idêntico ao SQLite</td>
+              <td><span class="badge-both">Ativo</span></td>
+            </tr>
+            <tr>
+              <td><strong>Dashboard ao Vivo</strong></td>
+              <td><code>HTML + Chart.js · /dashboard</code></td>
+              <td>Painel de KPIs, timeline de coletas, produtividade por operador e divergências em tempo real</td>
+              <td><span class="badge-both">Ativo</span></td>
+            </tr>
+            <tr>
+              <td><strong>Leitura de Código</strong></td>
+              <td><code>Câmera / Teclado</code></td>
+              <td>Entrada manual ou leitura via câmera do dispositivo (substitui o laser industrial na produção)</td>
+              <td><span class="badge-mvp">MVP</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 3. Production Architecture -->
+    <div class="section">
+      <div class="section-title">03 — Produção · Datalogic</div>
+      <h2>Passo final: hardware industrial</h2>
+      <p>
+        A única diferença entre o estado atual (MVP + Backend) e a produção plena é o hardware do dispositivo.
+        Os coletores Datalogic substituem os smartphones convencionais sem nenhuma alteração no app ou no backend.
+        São computadores móveis ruggedizados com scanner laser/imager integrado, projetados para operações de
+        armazém como a da Kyly.
+      </p>
+      <p>
+        O app Flutter, o backend Vercel e o Supabase permanecem exatamente como estão — o Datalogic executa
+        o mesmo APK Android e envia dados para o mesmo endpoint <code>/sync/batch</code>.
+      </p>
+
+      <div class="arch-diagram">
+        <h4>Diagrama de Componentes — Produção</h4>
+        <div class="arch-row">
+          <div class="arch-node">
+            <div class="arch-box device">
+              <span class="arch-icon">🔫</span>
+              <span class="arch-label">Datalogic<br>Memor 11</span>
+              <span class="arch-sub">Android 10+<br>Scanner integrado</span>
+            </div>
+          </div>
+
+          <div class="arch-connector wifi-conn">
+            <div class="conn-arrow" style="color:#16a34a">→</div>
+            <div class="conn-label" style="color:#16a34a">WiFi<br>CD</div>
+          </div>
+
+          <div class="arch-node">
+            <div class="arch-box backend">
+              <span class="arch-icon">⚡</span>
+              <span class="arch-label">FastAPI<br>Backend</span>
+              <span class="arch-sub">Vercel / VPS<br>Python 3.12</span>
+            </div>
+          </div>
+
+          <div class="arch-connector">
+            <div class="conn-arrow">→</div>
+            <div class="conn-label">SQL<br>queries</div>
+          </div>
+
+          <div class="arch-node">
+            <div class="arch-box database">
+              <span class="arch-icon">🐘</span>
+              <span class="arch-label">Supabase<br>PostgreSQL</span>
+              <span class="arch-sub">Nuvem · São Paulo<br>row-level security</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); text-align: center;">
+          <div style="font-size:11px; font-weight:700; letter-spacing:0.1em; color:var(--ink-soft); margin-bottom: 12px; text-transform: uppercase;">Componentes no Dispositivo</div>
+          <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+            <div class="arch-box local-db" style="min-width: 130px;">
+              <span class="arch-icon">🗄️</span>
+              <span class="arch-label">SQLite Cache<br>Local</span>
+              <span class="arch-sub">Fallback offline<br>sincroniza quando volta</span>
+            </div>
+            <div style="display:flex; align-items:center; color:var(--ink-soft); font-size:12px;">+</div>
+            <div class="arch-box device" style="min-width: 130px;">
+              <span class="arch-icon">📶</span>
+              <span class="arch-label">Connectivity<br>Monitor</span>
+              <span class="arch-sub">SyncProvider detecta<br>WiFi on/off</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="arch-legend">
+          <div class="arch-legend-item">
+            <div class="arch-legend-dot" style="background:#86efac; border: 2px solid #86efac"></div>
+            Dispositivo / App
+          </div>
+          <div class="arch-legend-item">
+            <div class="arch-legend-dot" style="background:#93c5fd; border: 2px solid #93c5fd"></div>
+            Backend
+          </div>
+          <div class="arch-legend-item">
+            <div class="arch-legend-dot" style="background:#c4b5fd; border: 2px solid #c4b5fd"></div>
+            Banco de Dados
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box success">
+        <div class="info-icon">✅</div>
+        <div class="info-body">
+          <strong>Offline-first preservado na produção</strong>
+          Mesmo com backend real, o SQLite local continua funcionando como cache. Se o WiFi do CD cair durante um
+          turno, o operador continua bipando normalmente — os dados são enfileirados e sincronizados automaticamente
+          quando a conexão volta. O <code>SyncProvider</code> já foi construído com essa lógica.
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Datalogic Devices -->
+    <div class="section">
+      <div class="section-title">04 — Dispositivos Datalogic</div>
+      <h2>Coletores para o CD Kyly</h2>
+      <p>
+        A Datalogic é fabricante de coletores de dados industriais amplamente utilizados em centros de distribuição
+        de vestuário e e-commerce. Os modelos recomendados para o perfil da Kyly são da linha <strong>Memor</strong>
+        (compacta, para picking em corredor) e <strong>Skorpio</strong> (pistola ergonômica, para volumes maiores).
+      </p>
+
+      <div class="spec-grid">
+        <div class="spec-card">
+          <div class="spec-label">Sistema Operacional</div>
+          <div class="spec-value">Android 10+</div>
+          <div class="spec-note">Suporta APKs Flutter normalmente. Sem necessidade de portabilidade adicional.</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-label">Scanner Integrado</div>
+          <div class="spec-value">Laser / Imager 2D</div>
+          <div class="spec-note">Lê Code 128, QR Code, DataMatrix até ~6 m de distância. Substitui a câmera do MVP.</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-label">Conectividade</div>
+          <div class="spec-value">WiFi 802.11 a/b/g/n/ac</div>
+          <div class="spec-note">Dual-band 2.4 / 5 GHz. Roaming entre APs sem perda de sessão TCP.</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-label">Bateria</div>
+          <div class="spec-value">3.600 – 7.000 mAh</div>
+          <div class="spec-note">Duração de turno completo (8h) com uso intensivo de scanner e WiFi.</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-label">Certificação</div>
+          <div class="spec-value">IP54 / MIL-STD-810G</div>
+          <div class="spec-note">Resistente a poeira, umidade e quedas de 1,2 m — padrão de armazém.</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-label">Distribuição APK</div>
+          <div class="spec-value">MDM / Sideload</div>
+          <div class="spec-note">Via SOTI MobiControl, VMware Workspace ONE, ou ADB para frota. Sem Play Store.</div>
+        </div>
+      </div>
+
+      <div class="info-box info">
+        <div class="info-icon">💡</div>
+        <div class="info-body">
+          <strong>Integração do scanner com o app Flutter</strong>
+          Os coletores Datalogic emitem a leitura do código de barras como eventos de teclado virtual (KeyEvent) para
+          o campo de texto com foco no Android. O <code>ScanField</code> do app já captura esses eventos via
+          <code>TextField + onSubmitted</code>, tornando a integração plug-and-play — nenhuma alteração de código
+          necessária para a troca de câmera para scanner laser.
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Modelo</th>
+              <th>Fator de Forma</th>
+              <th>Recomendado para</th>
+              <th>Obs.</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Memor 11</strong></td>
+              <td>Smartphone industrial</td>
+              <td>Picking em corredor (perfil atual da Kyly)</td>
+              <td>Mais leve e compacto; display 5"</td>
+            </tr>
+            <tr>
+              <td><strong>Memor 20</strong></td>
+              <td>Touchscreen grande</td>
+              <td>Supervisores / conferência com múltiplos itens</td>
+              <td>Display 5.5"; maior visibilidade</td>
+            </tr>
+            <tr>
+              <td><strong>Skorpio X5</strong></td>
+              <td>Pistola ergonômica</td>
+              <td>Picking de alto volume (muitas bipagens/hora)</td>
+              <td>Gatilho de scanner; menos fadiga de pulso</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 5. Backend Endpoints -->
+    <div class="section">
+      <div class="section-title">05 — Backend FastAPI</div>
+      <h2>Endpoints implementados</h2>
+      <p>
+        O backend está em produção em <code>kyly-picking-backend.vercel.app</code> com FastAPI + SQLAlchemy
+        conectado ao Supabase PostgreSQL. As migrations (<code>001_initial_schema.sql</code> e
+        <code>002_add_missing_fields.sql</code>) foram aplicadas e o banco está populado com dados de demonstração.
+        Os endpoints marcados <span class="badge-both">ATIVO</span> já estão deployados e funcionando.
+      </p>
+
+      <div class="endpoint-list">
+        <div class="endpoint-item">
+          <span class="endpoint-method method-post">POST</span>
+          <span class="endpoint-path">/sync/batch</span>
+          <span class="endpoint-desc">Sync em lote — recebe coletas, faltas e divergências do SQLite local; valida barcodes contra <code>pecas</code> e atualiza status da caixa</span>
+          <span class="endpoint-phase"><span class="badge-both">ATIVO</span></span>
+        </div>
+        <div class="endpoint-item">
+          <span class="endpoint-method method-get">GET</span>
+          <span class="endpoint-path">/dashboard</span>
+          <span class="endpoint-desc">Painel HTML ao vivo com Chart.js — KPIs, timeline por hora, produtividade por operador, divergências e últimas coletas</span>
+          <span class="endpoint-phase"><span class="badge-both">ATIVO</span></span>
+        </div>
+        <div class="endpoint-item">
+          <span class="endpoint-method method-get">GET</span>
+          <span class="endpoint-path">/dashboard/resumo</span>
+          <span class="endpoint-desc">KPIs do dia — peças coletadas, total bipes, taxa de acerto, caixas por status, divergências, operadores ativos</span>
+          <span class="endpoint-phase"><span class="badge-both">ATIVO</span></span>
+        </div>
+        <div class="endpoint-item">
+          <span class="endpoint-method method-get">GET</span>
+          <span class="endpoint-path">/dashboard/timeline</span>
+          <span class="endpoint-desc">Coletas agrupadas por hora — válidas e erros — para o gráfico de linha do dashboard</span>
+          <span class="endpoint-phase"><span class="badge-both">ATIVO</span></span>
+        </div>
+        <div class="endpoint-item">
+          <span class="endpoint-method method-get">GET</span>
+          <span class="endpoint-path">/dashboard/produtividade</span>
+          <span class="endpoint-desc">Peças coletadas por operador no dia — ordenado decrescente para o gráfico de barras</span>
+          <span class="endpoint-phase"><span class="badge-both">ATIVO</span></span>
+        </div>
+        <div class="endpoint-item">
+          <span class="endpoint-method method-get">GET</span>
+          <span class="endpoint-path">/dashboard/divergencias</span>
+          <span class="endpoint-desc">Contagem de divergências agrupadas por motivo — alimenta o gráfico donut</span>
+          <span class="endpoint-phase"><span class="badge-both">ATIVO</span></span>
+        </div>
+        <div class="endpoint-item">
+          <span class="endpoint-method method-get">GET</span>
+          <span class="endpoint-path">/dashboard/ultimas-coletas</span>
+          <span class="endpoint-desc">Últimas 14 bipagens com hora, operador, código e resultado — tabela ao vivo do dashboard</span>
+          <span class="endpoint-phase"><span class="badge-both">ATIVO</span></span>
+        </div>
+        <div class="endpoint-item">
+          <span class="endpoint-method method-post">POST</span>
+          <span class="endpoint-path">/auth/supervisor</span>
+          <span class="endpoint-desc">Autentica supervisor pelo código de barras do crachá; retorna turno ativo</span>
+          <span class="endpoint-phase"><span class="badge-both">ATIVO</span></span>
+        </div>
+        <div class="endpoint-item">
+          <span class="endpoint-method method-post">POST</span>
+          <span class="endpoint-path">/auth/operador</span>
+          <span class="endpoint-desc">Autentica operador e cria sessão de trabalho; retorna <code>id_sessao</code></span>
+          <span class="endpoint-phase"><span class="badge-both">ATIVO</span></span>
+        </div>
+        <div class="endpoint-item">
+          <span class="endpoint-method method-get">GET</span>
+          <span class="endpoint-path">/caixas/{papeleta}</span>
+          <span class="endpoint-desc">Retorna caixa com todos os itens, quantidades planejadas e endereços de coleta</span>
+          <span class="endpoint-phase"><span class="badge-prod">PROD</span></span>
+        </div>
+        <div class="endpoint-item">
+          <span class="endpoint-method method-get">GET</span>
+          <span class="endpoint-path">/estoque/{id_produto}/enderecos</span>
+          <span class="endpoint-desc">Retorna endereços alternativos de estoque — aciona o bottom sheet de desvio no app</span>
+          <span class="endpoint-phase"><span class="badge-prod">PROD</span></span>
+        </div>
+      </div>
+
+      <div class="info-box info">
+        <div class="info-icon">💡</div>
+        <div class="info-body">
+          <strong>Autenticação: app usa SQLite local, não a API</strong>
+          O login do operador e supervisor ocorre contra o banco SQLite embarcado no app — a arquitetura
+          offline-first garante que o picking funcione sem rede. Os endpoints <code>/auth/*</code> existem no
+          backend para futura integração direta (modo online-first na produção). Na produção plena, as chamadas
+          seriam autenticadas com token <code>Authorization: Bearer</code> gerado no login.
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Data Flow -->
+    <div class="section">
+      <div class="section-title">06 — Fluxo de Dados</div>
+      <h2>Ciclo de vida de uma bipagem</h2>
+      <p>
+        O fluxo abaixo descreve o comportamento atual do sistema — offline-first com sync em lote ao Supabase.
+        A coluna "Com Datalogic (produção)" mostra como o mesmo fluxo funciona no hardware industrial sem
+        nenhuma mudança de código.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Evento</th>
+              <th>Atual (Android + Backend)</th>
+              <th>Com Datalogic (Produção)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Login do operador</strong></td>
+              <td>Consulta <code>operadores</code> e <code>sessoes</code> no SQLite local; cria sessão offline</td>
+              <td>Idêntico — SQLite local no Datalogic; sem chamada de rede no login</td>
+            </tr>
+            <tr>
+              <td><strong>Abertura de caixa</strong></td>
+              <td>Consulta <code>caixas</code> + <code>itens_caixa</code> no SQLite local pré-populado</td>
+              <td>Idêntico — caixa carregada do SQLite; eventual sincronismo com <code>GET /caixas/{papeleta}</code></td>
+            </tr>
+            <tr>
+              <td><strong>Bipagem de peça</strong></td>
+              <td>INSERT em <code>coletas</code> com <code>sincronizado = 0</code> no SQLite local</td>
+              <td>Idêntico — scanner laser emite como KeyEvent; app processa igual à câmera do MVP</td>
+            </tr>
+            <tr>
+              <td><strong>Divergência (defeito)</strong></td>
+              <td>INSERT em <code>divergencias</code> com <code>sincronizado = 0</code> no SQLite</td>
+              <td>Idêntico — registrado local, enviado no próximo batch</td>
+            </tr>
+            <tr>
+              <td><strong>Finalizar caixa</strong></td>
+              <td><code>SyncService</code> envia <code>POST /sync/batch</code> → Vercel → Supabase; marca <code>sincronizado = 1</code></td>
+              <td>Idêntico — mesmo endpoint, mesmo fluxo, resultado visível no dashboard em segundos</td>
+            </tr>
+            <tr>
+              <td><strong>WiFi ausente</strong></td>
+              <td>Operação continua no SQLite; <code>SyncService</code> retorna erro, tenta novamente depois</td>
+              <td>Idêntico — offline-first garante que a operação não para; sync ao retornar WiFi</td>
+            </tr>
+            <tr>
+              <td><strong>Dashboard supervisor</strong></td>
+              <td>Acessa <code>/dashboard</code> no Vercel — dados atualizados a cada sync do app</td>
+              <td>Idêntico — dashboard funciona em qualquer browser com acesso ao Vercel</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 7. Network -->
+    <div class="section">
+      <div class="section-title">07 — Rede e Conectividade</div>
+      <h2>Considerações de WiFi no CD</h2>
+      <p>
+        A operação de picking percorre longas distâncias no corredor. A cobertura WiFi precisa ser contínua e
+        sem zonas mortas para que o sync ocorra em tempo real. Abaixo estão os requisitos mínimos para
+        suportar a frota de coletores Datalogic.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parâmetro</th>
+              <th>Mínimo Recomendado</th>
+              <th>Justificativa</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Cobertura</strong></td>
+              <td>100% dos corredores e plataformas</td>
+              <td>Qualquer zona morta causa perda de sync e possível inconsistência de dados</td>
+            </tr>
+            <tr>
+              <td><strong>Banda por dispositivo</strong></td>
+              <td>~50 Kbps por coletor ativo</td>
+              <td>Cada bipagem envia payload JSON de ~500 bytes; a latência importa mais que o throughput</td>
+            </tr>
+            <tr>
+              <td><strong>Latência</strong></td>
+              <td>&lt; 200 ms para o backend</td>
+              <td>O operador não deve perceber delay entre bipar e ver o feedback na tela</td>
+            </tr>
+            <tr>
+              <td><strong>Roaming entre APs</strong></td>
+              <td>IEEE 802.11r (Fast BSS Transition)</td>
+              <td>Evita interrupção do TCP ao mudar de AP entre corredores</td>
+            </tr>
+            <tr>
+              <td><strong>Separação de rede</strong></td>
+              <td>VLAN dedicada para coletores</td>
+              <td>Isola o tráfego de picking do WiFi administrativo e de visitantes</td>
+            </tr>
+            <tr>
+              <td><strong>Redundância</strong></td>
+              <td>Link de internet redundante (failover)</td>
+              <td>Garantia de acesso ao backend em nuvem mesmo com falha do ISP primário</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="info-box success">
+        <div class="info-icon">🛡️</div>
+        <div class="info-body">
+          <strong>Tolerância a falhas já garantida pelo design</strong>
+          A arquitetura offline-first garante que quedas de rede nunca interrompam a operação. O operador
+          continua bipando normalmente; o <code>SyncProvider</code> exibe o banner de "registros pendentes"
+          e sincroniza automaticamente quando o WiFi volta — sem intervenção manual necessária.
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. Migration Path -->
+    <div class="section">
+      <div class="section-title">08 — Roteiro de Implantação</div>
+      <h2>Da prova de conceito à produção</h2>
+      <p>
+        O roteiro abaixo mostra as etapas de evolução do sistema desde o MVP acadêmico até a operação real no
+        CD da Kyly. As etapas 1 a 4 foram concluídas durante o desenvolvimento do projeto. O que resta
+        para produção plena é o provisionamento do hardware industrial e a infraestrutura de rede.
+      </p>
+
+      <div class="migration-steps">
+
+        <div class="migration-step">
+          <div class="step-num done">✓</div>
+          <div class="step-content">
+            <h4>1 — App Flutter</h4>
+            <p>
+              Toda a lógica de negócio — picking, divergências, coleta parcial, endereço alternativo, feedback sonoro
+              e visual — implementada e testada. O <code>SyncService</code> enfileira coletas offline e sincroniza
+              em lote via <code>POST /sync/batch</code>. Nenhuma refatoração necessária para produção.
+            </p>
+          </div>
+        </div>
+
+        <div class="migration-step">
+          <div class="step-num done">✓</div>
+          <div class="step-content">
+            <h4>2 — Schema e banco PostgreSQL</h4>
+            <p>
+              Migrations <code>001_initial_schema.sql</code> e <code>002_add_missing_fields.sql</code> aplicadas
+              no Supabase (<code>qperggreukqzjeykompv</code> · região sa-east-1 São Paulo). Schema idêntico ao
+              SQLite do app — sem mapeamento de tipos necessário.
+            </p>
+          </div>
+        </div>
+
+        <div class="migration-step">
+          <div class="step-num done">✓</div>
+          <div class="step-content">
+            <h4>3 — Backend FastAPI deployado no Vercel</h4>
+            <p>
+              Backend em produção em <code>kyly-picking-backend.vercel.app</code>. Routers implementados:
+              <code>sync</code> (batch), <code>auth</code>, <code>dashboard</code> (6 endpoints + HTML ao vivo),
+              <code>caixas</code> e <code>estoque</code>. Variável <code>DATABASE_URL</code> configurada como
+              environment variable no Vercel apontando para o Transaction Pooler do Supabase.
+            </p>
+          </div>
+        </div>
+
+        <div class="migration-step">
+          <div class="step-num done">✓</div>
+          <div class="step-content">
+            <h4>4 — SyncService conectado e testado</h4>
+            <p>
+              Constante <code>kApiBaseUrl</code> no app atualizada para <code>https://kyly-picking-backend.vercel.app</code>.
+              Sync testado ao vivo: barcode <code>2000183-8532-4-0001</code> resolvido contra a tabela <code>pecas</code>
+              no Supabase com resposta <code>coletas_processadas: 1, erros: []</code>. Dados de demonstração populados
+              via <code>seed_demo.py</code> e <code>seed_pecas.py</code>.
+            </p>
+          </div>
+        </div>
+
+        <div class="migration-step">
+          <div class="step-num future">5</div>
+          <div class="step-content">
+            <h4>5 — Provisionamento dos coletores Datalogic</h4>
+            <p>
+              Instalar o APK nos dispositivos Datalogic via MDM ou ADB. Configurar o scanner para emitir leituras
+              como eventos de teclado (modo padrão Datalogic — plug-and-play com o <code>ScanField</code> do app).
+              Instalar perfis de WiFi corporativo via MDM. Nenhuma alteração de código necessária.
+            </p>
+          </div>
+        </div>
+
+        <div class="migration-step">
+          <div class="step-num future">6</div>
+          <div class="step-content">
+            <h4>6 — Infraestrutura de rede no CD</h4>
+            <p>
+              Garantir cobertura WiFi 100% nos corredores, VLAN dedicada para coletores, 802.11r para roaming
+              contínuo entre APs e link de internet redundante para acesso ao Vercel/Supabase.
+            </p>
+          </div>
+        </div>
+
+        <div class="migration-step">
+          <div class="step-num future">7</div>
+          <div class="step-content">
+            <h4>7 — Piloto e go-live</h4>
+            <p>
+              Executar piloto com 2–3 operadores reais por 1 semana para validar latência, qualidade de leitura e
+              comportamento offline. Monitorar o Supabase e o dashboard ao vivo para consistência de dados. Após
+              aprovação do supervisor de turno, expandir para toda a frota.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p>Kyly Picking · Documentação de Infraestrutura v2.0 · APS — Fundamentos de Sistemas de Informação · 2025/2026</p>
+    </div>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Diagramas UML — Kyly Picking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1a1d22;
+      --ink-soft: #555;
+      --line: #e3e6eb;
+      --bg: #fafbfc;
+      --kyly-yellow: #ffd60a;
+      --accent: #0066ff;
+      --success: #00a86b;
+      --danger: #d62828;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Manrope', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 48px 24px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .cover {
+      text-align: center;
+      padding: 48px 32px 64px;
+      border-bottom: 4px solid var(--ink);
+      margin-bottom: 48px;
+      page-break-after: always;
+    }
+
+    .cover .badge {
+      display: inline-block;
+      background: var(--kyly-yellow);
+      color: var(--ink);
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .cover h1 {
+      font-size: 52px;
+      font-weight: 800;
+      letter-spacing: -.03em;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .cover .subtitle {
+      font-size: 20px;
+      color: var(--ink-soft);
+      margin-bottom: 32px;
+    }
+
+    .cover .meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--ink-soft);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .toc {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 24px 32px;
+      margin-bottom: 48px;
+    }
+
+    .toc h2 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .toc ol {
+      list-style: none;
+      counter-reset: tocnum;
+    }
+
+    .toc ol li {
+      counter-increment: tocnum;
+      padding: 8px 0;
+      border-bottom: 1px dotted var(--line);
+      display: flex;
+      align-items: baseline;
+    }
+
+    .toc ol li::before {
+      content: counter(tocnum, decimal-leading-zero);
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--kyly-yellow);
+      font-weight: 700;
+      margin-right: 14px;
+      background: var(--ink);
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 11px;
+    }
+
+    .toc ol li:last-child {
+      border: none;
+    }
+
+    .toc ol li .title {
+      font-weight: 600;
+      flex: 1;
+    }
+
+    .toc ol li .type {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+
+    .toc ol li .new-tag {
+      font-size: 10px;
+      font-weight: 700;
+      background: #d4f4e2;
+      color: #0a5e3e;
+      padding: 2px 6px;
+      border-radius: 3px;
+      margin-left: 8px;
+    }
+
+    .legend {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 22px 28px;
+      margin-bottom: 48px;
+    }
+
+    .legend h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .legend .item {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      padding: 5px 0;
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+
+    .legend .item .term {
+      font-weight: 700;
+      color: var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+    }
+
+    .diagram-section {
+      background: white;
+      border-radius: 16px;
+      padding: 40px 32px;
+      margin-bottom: 48px;
+      border: 1px solid var(--line);
+      page-break-inside: avoid;
+    }
+
+    .diagram-section h2 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -.02em;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .diagram-section h2 .num {
+      background: var(--ink);
+      color: var(--kyly-yellow);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      padding: 5px 11px;
+      border-radius: 7px;
+    }
+
+    .diagram-section h2 .new-badge {
+      font-size: 12px;
+      font-weight: 700;
+      background: #d4f4e2;
+      color: #0a5e3e;
+      padding: 3px 9px;
+      border-radius: 4px;
+    }
+
+    .type-tag {
+      display: inline-block;
+      background: #f0f0f0;
+      color: var(--ink-soft);
+      padding: 4px 12px;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .description {
+      color: var(--ink-soft);
+      margin-bottom: 22px;
+      font-size: 14px;
+    }
+
+    .description strong {
+      color: var(--ink);
+    }
+
+    .description code {
+      background: rgba(0, 0, 0, .07);
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+    }
+
+    .mermaid-wrapper {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 24px;
+      overflow-x: auto;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .mermaid {
+      text-align: center;
+      font-family: 'Manrope', sans-serif !important;
+    }
+
+    .mermaid svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .notes {
+      background: #fff9e0;
+      border-left: 4px solid var(--kyly-yellow);
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      font-size: 13px;
+    }
+
+    .notes h4 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #7c5c00;
+      margin-bottom: 8px;
+    }
+
+    .notes ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .notes ul li {
+      padding: 3px 0 3px 18px;
+      position: relative;
+    }
+
+    .notes ul li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--kyly-yellow);
+      font-weight: 700;
+    }
+
+    .notes code {
+      background: rgba(0, 0, 0, .08);
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+    }
+
+    .uc-tables {
+      margin-top: 28px;
+    }
+
+    .uc-card {
+      background: #fafbfc;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .uc-card h4 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .uc-card h4 .new {
+      font-size: 10px;
+      font-weight: 700;
+      background: #d4f4e2;
+      color: #0a5e3e;
+      padding: 2px 6px;
+      border-radius: 3px;
+      margin-left: 6px;
+    }
+
+    .uc-row {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 10px;
+      padding: 5px 0;
+      border-bottom: 1px dotted var(--line);
+      font-size: 13px;
+    }
+
+    .uc-row:last-child {
+      border: none;
+    }
+
+    .uc-row .label {
+      font-weight: 700;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      font-size: 10px;
+      letter-spacing: .1em;
+      padding-top: 3px;
+    }
+
+    .print-bar {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+    }
+
+    .print-bar button {
+      background: var(--ink);
+      color: var(--kyly-yellow);
+      border: none;
+      padding: 12px 20px;
+      border-radius: 100px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .2);
+      font-size: 13px;
+    }
+
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .print-bar {
+        display: none;
+      }
+
+      .diagram-section {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        page-break-inside: avoid;
+      }
+
+      .cover {
+        page-break-after: always;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="cover">
+      <span class="badge">UML · 7 Diagramas</span>
+      <h1>Modelagem UML</h1>
+      <div class="subtitle">Kyly Picking — Sistema de Coleta</div>
+      <div class="meta">APS - Fundamentos de Sistemas de Informação · UNIFEBE</div>
+      <div class="meta">VINICIUS FERNANDES · YGOR LUIZ VOLSTEIN · GUILHERME FERNANDO LOPES</div>
+    </div>
+
+    <div class="toc">
+      <h2>Diagramas neste documento</h2>
+      <ol>
+        <li><span class="title">Diagrama de Casos de Uso (11 UCs)</span><span class="type">Comportamental</span></li>
+        <li><span class="title">Diagrama de Classes</span><span class="type">Estrutural</span></li>
+        <li><span class="title">Diagrama de Sequência — UC01: Login</span><span class="type">Comportamental</span></li>
+        <li><span class="title">Diagrama de Sequência — UC03: Coletar Peça</span><span
+            class="type">Comportamental</span></li>
+        <li><span class="title">Diagrama de Atividade</span><span class="type">Comportamental</span></li>
+        <li><span class="title">Diagrama de Estados — Caixa</span><span class="type">Comportamental</span></li>
+        <li><span class="title">Diagrama de Estados — ItemCaixa</span><span class="type">Comportamental</span></li>
+        <li><span class="title">Diagrama de Componentes — Navegação de Telas</span><span class="type">Estrutural</span></li>
+      </ol>
+    </div>
+
+    <div class="legend">
+      <h3>Convenções UML usadas neste documento</h3>
+      <div class="item"><span class="term">«include»</span><span>Caso de uso obrigatoriamente executado pelo caso de uso
+          que o inclui</span></div>
+      <div class="item"><span class="term">«extend»</span><span>Caso de uso opcional, executado em condições
+          específicas</span></div>
+      <div class="item"><span class="term">&lt;&lt;abstract&gt;&gt;</span><span>Classe abstrata, não instanciável
+          diretamente</span></div>
+      <div class="item"><span class="term">&lt;&lt;enumeration&gt;&gt;</span><span>Tipo enumerado com valores
+          fixos</span></div>
+      <div class="item"><span class="term">--*</span><span>Composição: o objeto-filho não existe sem o pai</span></div>
+      <div class="item"><span class="term">--o</span><span>Agregação: o objeto-filho existe independentemente</span>
+      </div>
+      <div class="item"><span class="term">..&gt;</span><span>Dependência: uma classe usa outra sem possuir referência
+          permanente</span></div>
+      <div class="item"><span class="term">&lt;|--</span><span>Generalização (herança)</span></div>
+    </div>
+
+    <!-- ============ 01. CASOS DE USO ============ -->
+    <div class="diagram-section">
+      <h2><span class="num">01</span> Diagrama de Casos de Uso</h2>
+      <div class="type-tag">Comportamental · UML 2.5</div>
+      <div class="description">
+        Identifica os <strong>dois atores</strong> do sistema e as <strong>11 funcionalidades</strong> disponíveis. O
+        <code>Supervisor</code> participa do UC01 autorizando o turno. O <code>Operador</code> conduz os demais casos de
+        uso. <code>UC10</code> modela o cenário de peça duplicada ("Peça sem saldo") e <code>UC11</code> modela o
+        registro de peças com defeito físico (divergências).
+      </div>
+      <div class="mermaid-wrapper">
+        <div class="mermaid">
+          flowchart LR
+          classDef actor fill:#ffffff,stroke:#1a1d22,stroke-width:2px,color:#1a1d22
+          classDef uc fill:#fff7d6,stroke:#1a1d22,stroke-width:1.5px,color:#1a1d22
+          classDef ucnew fill:#e8f4fd,stroke:#0066ff,stroke-width:2px,color:#1a1d22
+
+          Sup(("👔<br>Supervisor")):::actor
+          Op(("👤<br>Operador")):::actor
+
+          subgraph SYS[" Sistema Kyly Picking "]
+          UC1(["UC01 · Identificar-se<br>no coletor"]):::uc
+          UC2(["UC02 · Abrir caixa<br>(bipar papeleta)"]):::uc
+          UC3(["UC03 · Coletar peça<br>(bipar peça)"]):::uc
+          UC4(["UC04 · Marcar item<br>em falta"]):::uc
+          UC5(["UC05 · Consultar outros<br>endereços"]):::uc
+          UC6(["UC06 · Finalizar caixa"]):::uc
+          UC7(["UC07 · Salvar caixa<br>como multi"]):::uc
+          UC8(["UC08 · Retomar coleta<br>de caixa aberta"]):::uc
+          UC9(["UC09 · Operar em<br>modo offline"]):::uc
+          UC10(["UC10 · Registrar peça<br>sem saldo"]):::ucnew
+          UC11(["UC11 · Registrar<br>divergência"]):::ucnew
+          end
+
+          Sup --- UC1
+          Op --- UC1
+          Op --- UC2
+          Op --- UC3
+          Op --- UC4
+          Op --- UC6
+          Op --- UC7
+          Op --- UC8
+          Op --- UC11
+
+          UC3 -.->|"«include»"| UC1
+          UC2 -.->|"«include»"| UC1
+          UC8 -.->|"«include»"| UC1
+          UC4 -.->|"«extend»"| UC5
+          UC3 -.->|"«extend»"| UC9
+          UC10 -.->|"«extend»"| UC3
+          UC11 -.->|"«extend»"| UC3
+        </div>
+      </div>
+      <div class="notes">
+        <h4>Pontos UML demonstrados</h4>
+        <ul>
+          <li>Dois atores: <code>Supervisor</code> (autoriza turno, UC01) e <code>Operador</code> (executa o picking)
+          </li>
+          <li><code>«include»</code>: UC02, UC03 e UC08 exigem identificação prévia (UC01)</li>
+          <li><code>«extend»</code>: UC05 só ocorre se operador escolher "Sim" ao marcar item em falta; UC10 só ocorre
+            se a peça bipada já tiver sido consumida; UC11 só ocorre quando o operador encontra uma peça com defeito físico</li>
+          <li><code>UC10</code> (azul) modela a especificação item 3.4 — mensagem "Peça sem saldo"; <code>UC11</code>
+            (azul) modela o POP-EXP-009 item 4 — divergências físicas direcionadas ao cestinho</li>
+          <li>Restrição do laser (item 7 da especificação): laser ativado apenas em UC01, UC02, UC03 e UC08</li>
+        </ul>
+      </div>
+
+      <h3 style="margin-top:30px;margin-bottom:14px;font-size:17px;">Descrições dos casos de uso</h3>
+      <div class="uc-tables">
+
+        <div class="uc-card">
+          <h4>UC01 · Identificar-se no coletor</h4>
+          <div class="uc-row"><span class="label">Atores</span><span>Supervisor (bipa código do turno) · Operador (bipa
+              crachá)</span></div>
+          <div class="uc-row"><span class="label">Pré-condição</span><span>Coletor ligado e conectado ao servidor;
+              sessão não ativa</span></div>
+          <div class="uc-row"><span class="label">Fluxo principal</span><span>1. Laser ativado. 2. Supervisor bipa
+              código do turno. 3. Laser desligado. 4. Sistema valida e exibe turno ativo. 5. Laser ativado. 6. Operador
+              bipa crachá. 7. Laser desligado. 8. Sistema abre sessão e exibe menu.</span></div>
+          <div class="uc-row"><span class="label">Pós-condição</span><span>Registro de sessão criado em
+              <code>sessoes</code> com <code>inicio</code> preenchido e <code>fim = NULL</code></span></div>
+          <div class="uc-row"><span class="label">Exceções</span><span>Código de supervisor inválido → erro, laser
+              reativado para nova tentativa. Crachá inativo → erro, laser reativado.</span></div>
+        </div>
+
+        <div class="uc-card">
+          <h4>UC02 · Abrir caixa (bipar papeleta)</h4>
+          <div class="uc-row"><span class="label">Ator</span><span>Operador</span></div>
+          <div class="uc-row"><span class="label">Pré-condição</span><span>Sessão ativa (UC01 concluído). Operador pegou
+              a caixa conforme sequência de picking.</span></div>
+          <div class="uc-row"><span class="label">Fluxo principal</span><span>1. Operador seleciona "Montar Pedido". 2.
+              Laser ativado. 3. Bipa código da papeleta. 4. Laser desligado. 5. Sistema localiza caixa, atualiza status
+              para <code>emColeta</code> e registra <code>data_inicio</code>. 6. Exibe primeiro endereço de
+              picking.</span></div>
+          <div class="uc-row"><span class="label">Pós-condição</span><span><code>caixas.status = 'emColeta'</code>,
+              <code>caixas.data_inicio</code> preenchido</span></div>
+          <div class="uc-row"><span class="label">Exceções</span><span>Papeleta não encontrada → mensagem de erro. Caixa
+              já finalizada → bloqueio com aviso.</span></div>
+        </div>
+
+        <div class="uc-card">
+          <h4>UC03 · Coletar peça (bipar peça)</h4>
+          <div class="uc-row"><span class="label">Ator</span><span>Operador</span></div>
+          <div class="uc-row"><span class="label">Pré-condição</span><span>Caixa aberta, endereço exibido na tela, item
+              pendente</span></div>
+          <div class="uc-row"><span class="label">Fluxo principal</span><span>1. Operador localiza peça no endereço. 2.
+              Laser ativado. 3. Bipa código único da peça (código primário; código secundário inibido). 4. Laser
+              desligado. 5. Sistema faz lookup do código em <code>pecas</code> e identifica o produto. 6. Valida três
+              requisitos: SKU, quantidade e peça única. 7. Resultado ok → feedback verde 1 bipe. 8. Se SKU completa → 2
+              bipes + próximo endereço.</span></div>
+          <div class="uc-row"><span class="label">Pós-condição</span><span>Registro criado em <code>coletas</code> com
+              resultado <code>valida</code>; <code>qtd_coletada</code> incrementado</span></div>
+          <div class="uc-row"><span class="label">Fluxos alternativos</span><span>Código não encontrado em
+              <code>pecas</code> ou SKU diferente → "SKU não pertence à caixa" (resultado <code>skuInvalida</code>).
+              Código único já consumido em qualquer pedido ou item já completo → UC10 (resultado
+              <code>duplicada</code>).</span></div>
+        </div>
+
+        <div class="uc-card">
+          <h4>UC04 · Marcar item em falta</h4>
+          <div class="uc-row"><span class="label">Ator</span><span>Operador</span></div>
+          <div class="uc-row"><span class="label">Pré-condição</span><span>Operador chegou ao endereço e não encontrou a
+              peça disponível ou em bom estado</span></div>
+          <div class="uc-row"><span class="label">Fluxo principal</span><span>1. Operador toca "Retirar Item em Falta".
+              2. Sistema pergunta se deseja consultar outros endereços. 3. Se "Não": item marcado como
+              <code>emFalta</code>, sistema avança para próximo item ou encerra.</span></div>
+          <div class="uc-row"><span class="label">Pós-condição</span><span><code>itens_caixa.status = 'emFalta'</code>;
+              caixa candidata a <code>parcial</code></span></div>
+          <div class="uc-row"><span class="label">Extensão</span><span>Se operador escolher "Sim" → UC05 é
+              executado</span></div>
+        </div>
+
+        <div class="uc-card">
+          <h4>UC05 · Consultar outros endereços</h4>
+          <div class="uc-row"><span class="label">Ator</span><span>Operador</span></div>
+          <div class="uc-row"><span class="label">Pré-condição</span><span>UC04 iniciado; operador escolheu "Sim" ao
+              questionamento sobre outros endereços</span></div>
+          <div class="uc-row"><span class="label">Fluxo principal</span><span>1. Sistema consulta tabela
+              <code>estoque</code> para a SKU com <code>quantidade > 0</code>, exceto o endereço atual. 2. Lista os
+              endereços alternativos com quantidade disponível. 3. Operador navega para o endereço alternativo e tenta
+              coletar.</span></div>
+          <div class="uc-row"><span class="label">Pós-condição</span><span>Nenhuma alteração de estado; operador
+              redirecionado para novo endereço</span></div>
+        </div>
+
+        <div class="uc-card">
+          <h4>UC06 · Finalizar caixa</h4>
+          <div class="uc-row"><span class="label">Ator</span><span>Operador (acionado pelo sistema ao completar todos os
+              itens)</span></div>
+          <div class="uc-row"><span class="label">Pré-condição</span><span>Todas as SKUs processadas (completas ou em
+              falta)</span></div>
+          <div class="uc-row"><span class="label">Fluxo principal</span><span>1. Sistema verifica status de todos os
+              <code>itens_caixa</code>. 2. Se todos <code>completo</code>: exibe "Caixa Finalizada" com sinal sonoro
+              exclusivo; status → <code>finalizada</code>. 3. Se há <code>emFalta</code>: exibe "Caixa com picking
+              parcial"; status → <code>parcial</code>. 4. Operador toca "Confirmar fechamento". 5. <code>data_fim</code>
+              registrado.</span></div>
+          <div class="uc-row"><span class="label">Pós-condição</span><span><code>caixas.status</code> =
+              <code>finalizada</code> ou <code>parcial</code>; <code>caixas.data_fim</code> preenchido</span></div>
+        </div>
+
+        <div class="uc-card">
+          <h4>UC07 · Salvar caixa como multi</h4>
+          <div class="uc-row"><span class="label">Ator</span><span>Operador</span></div>
+          <div class="uc-row"><span class="label">Pré-condição</span><span>Caixa em coleta, operador precisa interromper
+              para continuar em outro andar</span></div>
+          <div class="uc-row"><span class="label">Fluxo principal</span><span>1. Operador aciona comando "Salvar". 2.
+              Sistema atualiza status para <code>multiSalva</code>. 3. Exibe tela "Caixa Multi" com instruções de
+              destino. 4. Operador destina a caixa ao local demarcado para Multis.</span></div>
+          <div class="uc-row"><span class="label">Pós-condição</span><span><code>caixas.status = 'multiSalva'</code>;
+              caixa aguarda retomada</span></div>
+        </div>
+
+        <div class="uc-card">
+          <h4>UC08 · Retomar coleta de caixa aberta</h4>
+          <div class="uc-row"><span class="label">Ator</span><span>Operador</span></div>
+          <div class="uc-row"><span class="label">Pré-condição</span><span>Existe caixa com status
+              <code>multiSalva</code> ou <code>emColeta</code> com ao menos uma peça já coletada</span></div>
+          <div class="uc-row"><span class="label">Fluxo A — via menu</span><span>1. Operador toca "Retomar Pedido"
+              no menu principal. 2. Sistema exibe <code>CaixasPendentesScreen</code> listando todas as caixas com
+              status <code>emColeta</code> ou <code>multiSalva</code>, com progresso (X/Y peças). 3. Operador
+              seleciona uma caixa da lista. 4. Sistema carrega a caixa, exibe
+              <code>RetomadaCaixaScreen</code> com resumo: badge de status, barra de progresso, lista de itens com
+              ícone por status (concluído / próximo / pendente / em falta). 5. Operador toca "Continuar Coleta". 6.
+              Sistema abre <code>ColetaScreen</code> no primeiro item pendente.</span></div>
+          <div class="uc-row"><span class="label">Fluxo B — via bipagem</span><span>1. Operador acessa "Montar Pedido".
+              2. Bipa papeleta de caixa já em andamento. 3. Sistema detecta retomada
+              (<code>isRetomada = true</code>) e navega direto para <code>RetomadaCaixaScreen</code>. 4. Restante
+              igual ao Fluxo A, passos 4–6.</span></div>
+          <div class="uc-row"><span class="label">Pós-condição</span><span><code>caixas.status = 'emColeta'</code>;
+              picking continua a partir do primeiro item com <code>status = 'pendente'</code></span></div>
+        </div>
+
+        <div class="uc-card">
+          <h4>UC09 · Operar em modo offline</h4>
+          <div class="uc-row"><span class="label">Ator</span><span>Operador (detectado automaticamente pelo
+              sistema)</span></div>
+          <div class="uc-row"><span class="label">Pré-condição</span><span>Perda de conexão com o servidor durante uma
+              sessão ativa</span></div>
+          <div class="uc-row"><span class="label">Fluxo principal</span><span>1. App detecta falha de conexão. 2. Banner
+              no menu exibe "Sem conexão · X registros pendentes". 3. Coletas continuam sendo registradas localmente no
+              SQLite. 4. Ao reconectar, todos os registros são enviados automaticamente ao servidor. 5. Banner confirma
+              sincronização concluída.</span></div>
+          <div class="uc-row"><span class="label">Pós-condição</span><span>Dados sincronizados; sessão retoma estado
+              online</span></div>
+        </div>
+
+        <div class="uc-card" style="border-color:#0066ff;">
+          <h4>UC10 · Registrar peça sem saldo</h4>
+          <div class="uc-row"><span class="label">Ator</span><span>Operador</span></div>
+          <div class="uc-row"><span class="label">Pré-condição</span><span>Operador bipa peça cujo código único já foi
+              consumido (peça já registrada com resultado <code>valida</code> em <em>qualquer</em> pedido) OU item já
+              atingiu <code>qtd_planejada</code></span></div>
+          <div class="uc-row"><span class="label">Fluxo principal</span><span>1. Sistema busca o
+              <code>codigo_barras</code> em <code>coletas</code> com resultado <code>valida</code> (checagem global, sem
+              filtro de pedido/caixa). 2. Se encontrado, OU se <code>item.qtd_coletada >= qtd_planejada</code>, cria
+              registro em <code>coletas</code> com resultado <code>duplicada</code>. 3. Emite sinal luminoso vermelho +
+              bipe contínuo de 2s. 4. Exibe mensagem "Peça sem saldo". 5. Operador confirma e prossegue. 6.
+              <code>qtd_coletada</code> NÃO é incrementado.</span></div>
+          <div class="uc-row"><span class="label">Pós-condição</span><span>Leitura inválida registrada para auditoria;
+              item permanece pendente</span></div>
+          <div class="uc-row"><span class="label">Nota</span><span>Distinção importante: "SKU não pertence à caixa"
+              (código não vinculado ao SKU do item — resultado <code>skuInvalida</code>) vs. "Peça sem saldo" (código já
+              consumido ou cota atingida — resultado <code>duplicada</code>). Conforme POP-EXP-009 item 3.4: <em>"a peça
+                já foi bipada para o pedido ou outro pedido"</em>.</span></div>
+        </div>
+
+        <div class="uc-card">
+          <h4>UC11 · Registrar divergência (peça com defeito)</h4>
+          <div class="uc-row"><span class="label">Ator</span><span>Operador</span></div>
+          <div class="uc-row"><span class="label">Pré-condição</span><span>Operador localizou a peça no endereço, mas
+              ela apresenta defeito físico (suja, amassada, descascada, sem leitura ou tag errada)</span></div>
+          <div class="uc-row"><span class="label">Fluxo principal</span><span>1. Operador toca "Registrar Peça com
+              Defeito". 2. Sistema exibe lista de motivos: Peça suja, Peça amassada, Peça descascada, Peça sem leitura,
+              Tag errada. 3. Operador seleciona o motivo. 4. Registro criado em <code>divergencias</code> com motivo e
+              timestamp. 5. Peça depositada no cestinho de divergências. 6. Sistema retorna ao endereço atual — item
+              permanece pendente.</span></div>
+          <div class="uc-row"><span class="label">Pós-condição</span><span>Registro criado em <code>divergencias</code>;
+              item continua com status <code>pendente</code>; operador tenta coletar outra unidade ou marca em
+              falta</span></div>
+          <div class="uc-row"><span class="label">Nota</span><span>O motivo é armazenado no enum
+              <code>MotivoDivergencia</code>:
+              <code>pecaSuja | pecaAmassada | pecaDescasada | pecaSemLeitura | tagErrada</code></span></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ============ 02. CLASSES ============ -->
+    <div class="diagram-section">
+      <h2><span class="num">02</span> Diagrama de Classes</h2>
+      <div class="type-tag">Estrutural · UML 2.5</div>
+      <div class="description">
+        Estrutura estática do sistema alinhada ao schema SQLite implementado (tabelas <code>turno</code>,
+        <code>supervisor</code>, <code>operador</code>, <code>sessao</code>, <code>produto</code>, <code>peca</code>,
+        <code>endereco_estoque</code>, <code>estoque</code>, <code>pedido</code>, <code>caixa</code>,
+        <code>item_caixa</code>, <code>coleta</code> e <code>divergencia</code>). Atributos nomeados conforme os modelos
+        Dart do aplicativo. A entidade <code>Peca</code> representa cada instância física de um <code>Produto</code>
+        (SKU), com código de barras único — é este código que o coletor lê.
+      </div>
+      <div class="mermaid-wrapper">
+        <div class="mermaid">
+          classDiagram
+          class Turno {
+          +int id
+          +string descricao
+          +string horaInicio
+          +string horaFim
+          +bool ativo
+          }
+          class Supervisor {
+          +int id
+          +string codigoBarras
+          +string nome
+          +int idTurno
+          +bool ativo
+          }
+          class Operador {
+          +int id
+          +string cracha
+          +string nome
+          +bool ativo
+          }
+          class Sessao {
+          +int id
+          +int idSupervisor
+          +int idOperador
+          +string inicio
+          +string fim
+          +encerrar() void
+          }
+          class Produto {
+          +int id
+          +string referencia
+          +string cor
+          +string tamanho
+          +string descricao
+          +skuCompleto() string
+          }
+          class Peca {
+          +int id
+          +int idProduto
+          +string codigoBarras
+          }
+          class EnderecoEstoque {
+          +int id
+          +string codigo
+          +string corredor
+          +string secao
+          +string posicaoNivel
+          }
+          class Estoque {
+          +int id
+          +int idProduto
+          +int idEndereco
+          +int quantidade
+          +temSaldo() bool
+          }
+          class Pedido {
+          +int id
+          +string numero
+          +string cliente
+          +string dataCriacao
+          +string status
+          }
+          class Caixa {
+          +int id
+          +string numeroPapeleta
+          +string tipo
+          +int idPedido
+          +StatusCaixa status
+          +string dataInicio
+          +string dataFim
+          +abrir() void
+          +finalizar() void
+          +salvarComoMulti() void
+          +progresso() float
+          }
+          class CaixaResumo {
+          &lt;&lt;DTO&gt;&gt;
+          +Caixa caixa
+          +int totalPecas
+          +int pecasColetadas
+          +int itensPendentes
+          +int itensEmFalta
+          +progresso() float
+          +isMulti() bool
+          }
+          class ItemCaixa {
+          +int id
+          +int idCaixa
+          +int idProduto
+          +int idEndereco
+          +int qtdPlanejada
+          +int qtdColetada
+          +StatusItem status
+          +estaCompleto() bool
+          }
+          class Coleta {
+          +int id
+          +int idItemCaixa
+          +int idSessao
+          +int idProduto
+          +string dataHora
+          +string codigoBarrasPeca
+          +ResultadoColeta resultado
+          }
+          class Divergencia {
+          +int id
+          +int idSessao
+          +int idProduto
+          +string codigoLido
+          +MotivoDivergencia motivo
+          +string dtRegistro
+          }
+          class StatusCaixa {
+          &lt;&lt;enumeration&gt;&gt;
+          aguardando
+          emColeta
+          finalizada
+          parcial
+          multiSalva
+          }
+          class StatusItem {
+          &lt;&lt;enumeration&gt;&gt;
+          pendente
+          completo
+          emFalta
+          }
+          class ResultadoColeta {
+          &lt;&lt;enumeration&gt;&gt;
+          valida
+          skuInvalida
+          duplicada
+          }
+          class MotivoDivergencia {
+          &lt;&lt;enumeration&gt;&gt;
+          pecaSuja
+          pecaAmassada
+          pecaDescasada
+          pecaSemLeitura
+          tagErrada
+          }
+
+          Turno "1" o-- "*" Supervisor : pertence
+          Supervisor "1" --> "*" Sessao : autoriza
+          Operador "1" --> "*" Sessao : trabalha
+          Sessao "1" --> "*" Coleta : registra
+          Sessao "1" --> "*" Divergencia : registra
+          Pedido "1" o-- "*" Caixa : compoe
+          Caixa "1" *-- "*" ItemCaixa : contem
+          ItemCaixa "*" --> "1" Produto : referencia
+          ItemCaixa "*" --> "1" EnderecoEstoque : localizado
+          Produto "1" --> "*" Estoque : armazenado
+          Produto "1" --> "*" Peca : instancia
+          EnderecoEstoque "1" --> "*" Estoque : guarda
+          ItemCaixa "1" --> "*" Coleta : coletado
+          Divergencia "*" --> "1" Produto : referencia
+          Caixa ..> StatusCaixa : usa
+          ItemCaixa ..> StatusItem : usa
+          CaixaResumo --> Caixa : encapsula
+          Coleta ..> ResultadoColeta : usa
+          Divergencia ..> MotivoDivergencia : usa
+        </div>
+      </div>
+      <div class="notes">
+        <h4>Pontos UML demonstrados</h4>
+        <ul>
+          <li><strong>Atributos reais</strong>: nomes idênticos aos modelos Dart do app (<code>cracha</code>,
+            <code>codigoBarras</code>, <code>codigoBarrasPeca</code>, <code>dataHora</code>, <code>numeroPapeleta</code>
+            etc.)
+          </li>
+          <li><strong>Composição</strong> (<code>--*</code>): <code>Caixa</code> compõe <code>ItemCaixa</code> — itens
+            não existem sem a caixa</li>
+          <li><strong>Agregação</strong> (<code>--o</code>): <code>Pedido</code> agrega <code>Caixa</code>;
+            <code>Turno</code> agrega <code>Supervisor</code>
+          </li>
+          <li><strong>4 enumerações</strong>: <code>StatusCaixa</code>, <code>StatusItem</code>,
+            <code>ResultadoColeta</code> e <code>MotivoDivergencia</code>
+          </li>
+          <li>Classe <code>Divergencia</code> modela peças com defeito destinadas ao cestinho de divergências — registra
+            motivo e timestamp</li>
+          <li>Classe <code>Coleta</code> agora possui atributo <code>resultado</code> para rastreio completo de leituras
+            válidas, duplicatas e erros</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ============ 03. SEQUÊNCIA — LOGIN ============ -->
+    <div class="diagram-section">
+      <h2><span class="num">03</span> Diagrama de Sequência — UC01: Login</h2>
+      <div class="type-tag">Comportamental · UML 2.5</div>
+      <div class="description">
+        Detalha a interação temporal do fluxo de identificação com <strong>dois atores simultâneos</strong>: o
+        <code>Supervisor</code> (etapa 1) e o <code>Operador</code> (etapa 2). As notas de laser indicam quando o
+        hardware de leitura é habilitado e desabilitado, conforme especificação item 7.
+      </div>
+      <div class="mermaid-wrapper">
+        <div class="mermaid">
+          sequenceDiagram
+          autonumber
+          actor Sup as 👔 Supervisor
+          actor Op as 👤 Operador
+          participant UI as Tela Identificação
+          participant API as API Picking
+          participant DB as Banco
+
+          Note over UI: Laser habilitado
+          Sup->>UI: Bipa código do supervisor
+          Note over UI: Laser desligado
+          UI->>API: POST /auth/supervisor {codigo}
+          API->>DB: SELECT * FROM supervisores WHERE codigo = ?
+          DB-->>API: Supervisor + Turno
+
+          alt Supervisor válido
+          API-->>UI: 200 {supervisor, turno}
+          UI-->>Sup: Exibe turno ativo — Etapa 2/2
+          Note over UI: Laser habilitado
+          Op->>UI: Bipa crachá do operador
+          Note over UI: Laser desligado
+          UI->>API: POST /auth/sessao {idSupervisor, cracha}
+          API->>DB: SELECT * FROM operadores WHERE cracha = ?
+          DB-->>API: Operador
+
+          alt Operador válido
+          API->>DB: INSERT INTO sessoes (id_supervisor, id_operador, inicio)
+          DB-->>API: {idSessao}
+          API-->>UI: 200 {operador, idSessao}
+          UI-->>Op: Menu Principal
+          else Crachá inválido
+          API-->>UI: 403 "Crachá inválido"
+          UI-->>Op: Sinal vermelho · laser reativado
+          end
+
+          else Supervisor inválido ou inativo
+          API-->>UI: 403 "Supervisor não autorizado"
+          UI-->>Sup: Sinal vermelho · laser reativado
+          end
+        </div>
+      </div>
+      <div class="notes">
+        <h4>Pontos UML demonstrados</h4>
+        <ul>
+          <li><strong>Dois atores</strong> na mesma sequência com papéis temporalmente distintos</li>
+          <li><strong>Notas de laser</strong>: representam a restrição do item 7 da especificação — laser ativo apenas
+            nos momentos de bipagem</li>
+          <li><strong>Fragmentos <code>alt</code> aninhados</strong>: supervisor inválido vs. operador inválido como
+            caminhos alternativos independentes</li>
+          <li>Mensagem reflexiva implícita na camada de API: validação ocorre no servidor antes de persistir</li>
+          <li>Retorno com código HTTP (<code>200</code> / <code>403</code>) documenta o contrato da API REST</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ============ 04. SEQUÊNCIA — COLETAR PEÇA ============ -->
+    <div class="diagram-section">
+      <h2><span class="num">04</span> Diagrama de Sequência — UC03: Coletar Peça</h2>
+      <div class="type-tag">Comportamental · UML 2.5</div>
+      <div class="description">
+        Interação temporal completa da coleta com <strong>três caminhos de validação</strong>: peça válida (resultado
+        <code>valida</code>), SKU não pertence (resultado <code>skuInvalida</code>) e peça já bipada (resultado
+        <code>duplicada</code> — UC10). A distinção entre 1 bipe e 2 bipes também está representada.
+      </div>
+      <div class="mermaid-wrapper">
+        <div class="mermaid">
+          sequenceDiagram
+          autonumber
+          actor Op as 👤 Operador
+          participant UI as Tela Coleta
+          participant API as API Picking
+          participant Pc as Peca
+          participant ItemC as ItemCaixa
+          participant Cx as Caixa
+          participant Col as Coleta
+          participant DB as Banco
+
+          Note over UI: Laser habilitado
+          Op->>UI: Bipa peça (código primário)
+          Note over UI: Laser desligado
+          UI->>API: POST /coleta {idCaixa, codigoBarras}
+          API->>Pc: getProdutoPorCodigoBarras(codigoBarras)
+          Pc->>DB: SELECT p.* FROM produto p JOIN peca pc ON pc.id_produto = p.id_produto WHERE pc.codigo_barras = ?
+          DB-->>Pc: Produto OR null
+          Pc-->>API: produtoDaPeca
+
+          alt Resultado skuInvalida — código não existe em pecas OU id_produto ≠ item.idProduto
+          API->>Col: cria registro (resultado=skuInvalida)
+          Col->>DB: INSERT INTO coletas
+          API-->>UI: 422 "SKU não pertence à caixa"
+          UI-->>Op: Bipe 2s + vermelho · confirmar para prosseguir
+
+          else Código pertence ao SKU esperado
+          API->>DB: jaFoiBipada(codigoBarras) → busca global em coletas resultado=valida
+          DB-->>API: jaBipada (bool)
+
+          alt Resultado duplicada — código já consumido em qualquer pedido OU item.estaCompleto
+          API->>Col: cria registro (resultado=duplicada)
+          Col->>DB: INSERT INTO coletas
+          API-->>UI: 422 "Peça sem saldo"
+          UI-->>Op: Bipe 2s + vermelho · confirmar para prosseguir
+
+          else Resultado valida — peça única e ainda há saldo
+          API->>ItemC: registrarColeta(codigoBarras)
+          ItemC->>ItemC: qtdColetada++
+          ItemC->>Col: cria registro (resultado=valida)
+          Col->>DB: INSERT INTO coletas
+          DB-->>Col: OK
+
+          alt qtdColetada == qtdPlanejada
+          ItemC->>ItemC: status = completo
+          ItemC-->>API: SKU completa
+          API->>Cx: verificarFinalizacao()
+
+          alt Todos itens_caixa completos
+          Cx->>Cx: status = finalizada · data_fim = now()
+          Cx->>DB: UPDATE caixas SET status, data_fim
+          API-->>UI: 200 caixaFinalizada
+          UI-->>Op: Sinal exclusivo · "Caixa Finalizada"
+          else Ainda há itens pendentes
+          API-->>UI: 200 proximoItem
+          UI-->>Op: 2 bipes + verde · próximo endereço
+          end
+
+          else qtdColetada menor que qtdPlanejada
+          ItemC->>ItemC: status permanece pendente
+          API-->>UI: 200 pecaValida
+          UI-->>Op: 1 bipe simples + verde
+          end
+          end
+          end
+        </div>
+      </div>
+      <div class="notes">
+        <h4>Pontos UML demonstrados</h4>
+        <ul>
+          <li><strong>3 caminhos de resultado</strong>: <code>valida</code>, <code>duplicada</code> e
+            <code>skuInvalida</code> — espelham o enum <code>ResultadoColeta</code>
+          </li>
+          <li><strong>Todas as leituras são persistidas</strong> em <code>coletas</code>, incluindo inválidas — garante
+            auditoria completa</li>
+          <li><strong>Distinção de sinais sonoros</strong>: 1 bipe (válida, incompleta), 2 bipes (SKU completa), bipe 2s
+            (erro/duplicado)</li>
+          <li><strong>Alt aninhado</strong>: verificação de finalização da caixa é uma decisão dentro do caminho
+            <code>ok</code>
+          </li>
+          <li>Mensagem reflexiva <code>ItemC->>ItemC</code> e <code>Cx->>Cx</code> representam operações internas ao
+            objeto</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ============ 05. ATIVIDADE ============ -->
+    <div class="diagram-section">
+      <h2><span class="num">05</span> Diagrama de Atividade</h2>
+      <div class="type-tag">Comportamental · UML 2.5</div>
+      <div class="description">
+        Fluxo de trabalho completo do processo de picking, da identificação ao destino final. Inclui o tratamento de
+        <strong>peça com defeito</strong> (cestinhos de divergências — UC11) e o feedback de <strong>peça sem
+          saldo</strong> (UC10), além dos três caminhos de finalização.
+      </div>
+      <div class="mermaid-wrapper">
+        <div class="mermaid">
+          flowchart TD
+          classDef startend fill:#1a1d22,stroke:#1a1d22,color:#fff,stroke-width:2px
+          classDef action fill:#fff7d6,stroke:#1a1d22,stroke-width:1.5px,color:#1a1d22
+          classDef decision fill:#ffd60a,stroke:#1a1d22,stroke-width:1.5px,color:#1a1d22
+          classDef success fill:#d4f4e2,stroke:#00a86b,stroke-width:1.5px,color:#0a5e3e
+          classDef danger fill:#fde2e2,stroke:#d62828,stroke-width:1.5px,color:#7a1818
+          classDef warn fill:#fff3cd,stroke:#ff8c00,stroke-width:1.5px,color:#7c5c00
+
+          Inicio((●)):::startend
+          A1[Bipar código do supervisor]:::action
+          A2[Bipar crachá do operador]:::action
+          A3[Selecionar Montar Pedido]:::action
+          A4[Bipar papeleta da caixa]:::action
+          A5[Exibir endereço · SKU · qtd]:::action
+          A6[Localizar peça no endereço]:::action
+          D1{Peça<br>encontrada?}:::decision
+          D1B{Peça em bom<br>estado?}:::decision
+          ADEF[Registrar divergência<br>Direcionar ao cestinho]:::warn
+          A7[Bipar peça]:::action
+          D2{SKU pertence<br>à caixa?}:::decision
+          D2B{Peça já<br>bipada?}:::decision
+          A9ERR[Bipe 2s + vermelho<br>SKU não pertence]:::danger
+          A9DUP[Bipe 2s + vermelho<br>Peça sem saldo]:::danger
+          A8[1 bipe + verde<br>Peça válida]:::success
+          D3{SKU<br>completa?}:::decision
+          A8B[2 bipes + verde<br>Próximo endereço]:::success
+          D4{Caixa<br>finalizada?}:::decision
+          A10[Marcar Item em Falta]:::action
+          D5{Mais itens<br>pendentes?}:::decision
+          D6{Continuar<br>em outro andar?}:::decision
+          A11[Salvar como Multi]:::action
+          A12[Caixa Finalizada<br>fechar e destinar]:::success
+          A13[Caixa Parcial<br>prateleira abertas]:::danger
+          A14[Caixa Multi<br>destinar local Multi]:::action
+          Fim((◉)):::startend
+
+          Inicio --> A1 --> A2 --> A3 --> A4 --> A5 --> A6 --> D1
+          D1 -- Sim --> D1B
+          D1 -- Não disponível --> A10
+          D1B -- Bom estado --> A7
+          D1B -- Com defeito --> ADEF --> A6
+          A7 --> D2
+          D2 -- Pertence --> D2B
+          D2 -- Não pertence --> A9ERR --> A6
+          D2B -- Nova peça --> A8
+          D2B -- Já bipada --> A9DUP --> A6
+          A8 --> D3
+          D3 -- Não --> A6
+          D3 -- Sim --> A8B --> D4
+          D4 -- Sim --> A12
+          D4 -- Não --> D5
+          D5 -- Sim --> A5
+          D5 -- Não --> A10
+          A10 --> D6
+          D6 -- Sim, outro andar --> A11 --> A14
+          D6 -- Não --> A13
+          A12 --> Fim
+          A13 --> Fim
+          A14 --> Fim
+        </div>
+      </div>
+      <div class="notes">
+        <h4>Pontos UML demonstrados</h4>
+        <ul>
+          <li><strong>Peça com defeito</strong>: novo branch <code>D1B</code> — peça disponível mas rejeitada → cestinho
+            → loop volta ao endereço</li>
+          <li><strong>Peça sem saldo</strong>: <code>D2B</code> distingue duplicata de SKU errada — dois feedbacks
+            vermelhos diferentes</li>
+          <li><strong>Três caminhos de finalização</strong>: <code>finalizada</code> (verde), <code>parcial</code>
+            (vermelho), <code>multiSalva</code> (amarelo)</li>
+          <li>Codificação por cor: verde = sucesso, vermelho = exceção, amarelo = decisão, laranja = divergência</li>
+          <li><strong>Nó inicial</strong> (●) e <strong>nó final</strong> (◉) com notação UML padrão</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ============ 06. ESTADOS — CAIXA ============ -->
+    <div class="diagram-section">
+      <h2><span class="num">06</span> Diagrama de Estados — Caixa</h2>
+      <div class="type-tag">Comportamental · UML 2.5</div>
+      <div class="description">
+        Ciclo de vida completo da entidade <code>Caixa</code>. Cada estado corresponde a um valor do tipo
+        <code>status_caixa</code> no PostgreSQL. As transições mostram evento e ação (<code>evento / ação</code>), e as
+        notas explicam os estados principais.
+      </div>
+      <div class="mermaid-wrapper">
+        <div class="mermaid">
+          stateDiagram-v2
+          direction LR
+          [*] --> AGUARDANDO : cadastrada no sistema
+
+          AGUARDANDO --> EM_COLETA : bipa papeleta\n/ data_inicio = now()
+
+          EM_COLETA --> EM_COLETA : bipa peça válida\n/ qtd_coletada++
+
+          state se_completa <<choice>>
+            EM_COLETA --> se_completa : última peça coletada
+            se_completa --> FINALIZADA : todos itens completos
+            se_completa --> EM_COLETA : ainda há pendentes
+
+            EM_COLETA --> MULTI_SALVA : operador salva\npara outro andar
+
+            EM_COLETA --> PARCIAL : finaliza com\nitens em falta
+
+            MULTI_SALVA --> EM_COLETA : bipa papeleta\n(outro andar)
+
+            FINALIZADA --> [*] : caixa fechada\ne destinada
+            PARCIAL --> [*] : enviada para\nCaixas Abertas
+
+            note right of EM_COLETA
+            Estado principal do
+            processo de picking
+            end note
+            note left of MULTI_SALVA
+            Coleta interrompida
+            continua em outro andar
+            end note
+        </div>
+      </div>
+      <div class="notes">
+        <h4>Pontos UML demonstrados</h4>
+        <ul>
+          <li><strong>Self-transition</strong> em <code>EM_COLETA</code>: cada bipagem válida mantém o estado mas
+            incrementa o contador</li>
+          <li><strong>Pseudo-estado de escolha</strong> (<code>&lt;&lt;choice&gt;&gt;</code>): roteamento condicional
+            após a última peça ser coletada</li>
+          <li><strong>Transições com ações</strong>: sintaxe <code>evento / ação</code> documenta efeitos colaterais no
+            banco</li>
+          <li><strong>Mapeamento direto com o banco</strong>: cada estado é um valor do tipo enum
+            <code>status_caixa</code>
+          </li>
+          <li><strong>Notas explicativas</strong> nos estados-chave</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ============ 07. ESTADOS — ITEMCAIXA ============ -->
+    <div class="diagram-section">
+      <h2><span class="num">07</span> Diagrama de Estados — ItemCaixa</h2>
+      <div class="type-tag">Comportamental · UML 2.5</div>
+      <div class="description">
+        Ciclo de vida da entidade <code>ItemCaixa</code> — a granularidade mais fina do processo de picking. Cada item
+        representa uma SKU específica dentro de uma caixa. Seu status (<code>status_item</code>) determina se o sistema
+        avança para o próximo endereço ou encerra com pendências.
+      </div>
+      <div class="mermaid-wrapper">
+        <div class="mermaid">
+          stateDiagram-v2
+          direction LR
+          [*] --> PENDENTE : item cadastrado\nno pedido
+
+          PENDENTE --> PENDENTE : bipa peça válida\n/ qtdColetada++
+
+          state se_qtd <<choice>>
+            PENDENTE --> se_qtd : qtdColetada incrementada
+            se_qtd --> COMPLETO : qtdColetada == qtdPlanejada
+            se_qtd --> PENDENTE : qtdColetada menor que qtdPlanejada
+
+            PENDENTE --> EM_FALTA : operador marca\nRetirar Item em Falta
+
+            COMPLETO --> [*] : sistema avança\npara próximo item
+            EM_FALTA --> [*] : SKU pulada\ncaixa candidata a PARCIAL
+
+            note right of PENDENTE
+            status_item = pendente
+            qtdColetada pode ser
+            0 até qtdPlanejada-1
+            end note
+            note right of COMPLETO
+            status_item = completo
+            qtdColetada == qtdPlanejada
+            end note
+        </div>
+      </div>
+      <div class="notes">
+        <h4>Pontos UML demonstrados</h4>
+        <ul>
+          <li><strong>Self-transition</strong> em <code>PENDENTE</code>: cada bipagem válida que não completa a SKU
+            mantém o estado</li>
+          <li><strong>Pseudo-estado de escolha</strong> (<code>&lt;&lt;choice&gt;&gt;</code>): após incrementar, sistema
+            decide se SKU está completa</li>
+          <li><strong>Dois estados finais distintos</strong>: <code>COMPLETO</code> (todos coletados) e
+            <code>EM_FALTA</code> (pulado por desabastecimento)
+          </li>
+          <li>Complementa o diagrama de estados da <code>Caixa</code> (diagrama 06): o status da caixa depende da
+            agregação dos status de todos os seus itens</li>
+          <li>Mapeamento direto com o banco: valores do enum <code>status_item</code> = <code>pendente</code>,
+            <code>completo</code>, <code>emFalta</code>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="diagram-section">
+    <h2><span class="num">08</span> Diagrama de Componentes — Navegação de Telas</h2>
+    <div class="type-tag">Estrutural · UML 2.5</div>
+    <div class="description">
+      Mapa de navegação entre as telas do aplicativo. Cada nó representa uma <code>Screen</code> Flutter; as arestas
+      mostram as rotas nomeadas do <code>MaterialApp</code> e as condições de transição. Destaque para os dois caminhos
+      de entrada na <code>RetomadaCaixaScreen</code> — via menu (Fluxo A) e via bipagem de papeleta (Fluxo B).
+    </div>
+    <div class="mermaid-wrapper">
+      <div class="mermaid">
+        flowchart TD
+        classDef screen fill:#fff7d6,stroke:#1a1d22,stroke-width:1.5px,color:#1a1d22,rx:8
+        classDef screenNew fill:#ede0fa,stroke:#7b2cbf,stroke-width:2px,color:#4a1a7a,rx:8
+        classDef screenActive fill:#d4f4e2,stroke:#00a86b,stroke-width:1.5px,color:#0a5e3e,rx:8
+        classDef decision fill:#ffd60a,stroke:#1a1d22,stroke-width:1.5px,color:#1a1d22
+
+        SPLASH["/\nSplashScreen"]:::screen
+        LSUP["/login-supervisor\nLoginSupervisorScreen"]:::screen
+        LOPE["/login-operador\nLoginOperadorScreen"]:::screen
+        MENU["/menu\nMenuScreen"]:::screenActive
+        ABRIR["/abrir-caixa\nAbrirCaixaScreen"]:::screen
+        PENDENTES["/caixas-pendentes\nCaixasPendentesScreen"]:::screenNew
+        RETOMADA["/retomada-caixa\nRetomadaCaixaScreen"]:::screenNew
+        COLETA["/coleta\nColetaScreen"]:::screenActive
+
+        D1{supervisor\nválido?}:::decision
+        D2{operador\nválido?}:::decision
+        D3{caixa\nem andamento?}:::decision
+
+        SPLASH -->|"auto"| LSUP
+        LSUP --> D1
+        D1 -->|"sim"| LOPE
+        D1 -->|"não · erro"| LSUP
+        LOPE --> D2
+        D2 -->|"sim"| MENU
+        D2 -->|"não · erro"| LOPE
+
+        MENU -->|"Montar Pedido"| ABRIR
+        MENU -->|"Retomar Pedido\nFluxo A"| PENDENTES
+        MENU -->|"Sair"| LSUP
+
+        ABRIR --> D3
+        D3 -->|"nova caixa\nisRetomada=false"| COLETA
+        D3 -->|"em andamento\nisRetomada=true\nFluxo B"| RETOMADA
+
+        PENDENTES -->|"seleciona caixa"| RETOMADA
+
+        RETOMADA -->|"Continuar Coleta"| COLETA
+        RETOMADA -->|"Bipar outra caixa"| ABRIR
+
+        COLETA -->|"finalizada / parcial\n/ multiSalva"| MENU
+        COLETA -->|"próximo item"| COLETA
+      </div>
+    </div>
+    <div class="notes">
+      <ul>
+        <li><strong>Dois caminhos para <code>RetomadaCaixaScreen</code></strong>: Fluxo A (via botão "Retomar Pedido" →
+          <code>CaixasPendentesScreen</code>) e Fluxo B (via bipagem de papeleta na <code>AbrirCaixaScreen</code> quando
+          <code>isRetomada = true</code>)</li>
+        <li><strong>Telas novas</strong> (roxo): <code>CaixasPendentesScreen</code> e <code>RetomadaCaixaScreen</code>
+          — adicionadas para cobrir o UC08 com interface dedicada</li>
+        <li><strong><code>CaixasPendentesScreen</code></strong>: lista todas as caixas com status
+          <code>emColeta</code> ou <code>multiSalva</code>, com progresso pré-calculado pelo DTO
+          <code>CaixaResumo</code> (via <code>getCaixasPendentes()</code>)</li>
+        <li><strong><code>MenuScreen</code></strong>: exibe badge com contagem de caixas pendentes no item
+          "Retomar Pedido"; recarrega ao retornar da tela de pendentes</li>
+        <li>Rotas registradas no <code>MaterialApp</code>: <code>/</code>, <code>/login-supervisor</code>,
+          <code>/login-operador</code>, <code>/menu</code>, <code>/abrir-caixa</code>,
+          <code>/caixas-pendentes</code>, <code>/retomada-caixa</code>, <code>/coleta</code></li>
+      </ul>
+    </div>
+    </div><!-- /diagram-section 08 -->
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true, theme: 'base',
+      fontFamily: '"Manrope", sans-serif',
+      flowchart: { curve: 'basis', padding: 16, useMaxWidth: true },
+      sequence: { useMaxWidth: true, mirrorActors: false },
+      themeVariables: {
+        fontSize: '13px', fontFamily: '"Manrope", sans-serif',
+        primaryColor: '#fff7d6', primaryBorderColor: '#1a1d22',
+        primaryTextColor: '#1a1d22', lineColor: '#1a1d22',
+        secondaryColor: '#f0f0f0', tertiaryColor: '#fafbfc'
+      }
+    });
+  </script>
+</body>
+
+</html>
